@@ -1,0 +1,1547 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우리 가족 AI 친구 테스트</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #243047;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 40px auto;
+      padding: 32px;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 8px 30px #00000012;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 27px;
+      margin-bottom: 10px;
+    }
+
+    .description {
+      color: #64748b;
+      line-height: 1.7;
+    }
+
+    .character {
+  margin: 25px 0;
+}
+
+.character img {
+  width: 240px;
+  max-width: 85%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 18px;
+  animation: daonFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes daonFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+    .status {
+      padding: 15px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: #2563eb;
+      margin: 20px 0;
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 15px 25px;
+      margin: 7px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #startButton {
+      background: #2563eb;
+      color: white;
+    }
+
+    #stopButton {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .conversation {
+      text-align: left;
+      margin-top: 25px;
+      padding: 18px;
+      min-height: 150px;
+      background: #f8fafc;
+      border-radius: 14px;
+      white-space: pre-wrap;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .notice {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>우리 가족 AI 친구</h1>
+
+    <div class="description">
+      언제든 편하게 이야기할 수 있는<br>
+      우리 가족만의 따뜻한 AI 친구입니다.
+    </div>
+
+    <div class="character">
+  <img src="daon-animated.gif" alt="다온이">
+</div>
+
+    <div style="margin:18px 0;">
+  <label for="daonVoice"
+    style="display:block; margin-bottom:8px; font-weight:bold;">
+    💗 다온이 목소리 선택
+  </label>
+
+  <select id="daonVoice"
+    style="padding:12px 18px; border-radius:12px;
+    border:1px solid #cbd5e1; font-size:16px;
+    background:#fff; width:80%; max-width:300px;">
+
+    <option value="Leda">🌸 밝고 상냥한 친구</option>
+    <option value="Achernar">🌷 차분하고 부드러운 언니</option>
+
+  </select>
+</div>
+
+    <button id="startButton">
+      🎙️ 대화 시작
+    </button>
+
+    <button id="stopButton" disabled>
+      ⏹️ 대화 종료
+    </button>
+
+    <div class="conversation" id="conversation">
+      대화 내용이 여기에 표시됩니다.
+    </div>
+
+    <div class="notice" id="micNotice">
+  마이크 사용 권한을 허용해 주세요.
+</div>
+    <div class="status" id="status">
+  음성 연결 준비 완료
+</div>
+
+  </div>
+
+<script>
+const GAS_URL = "https://script.google.com/macros/s/AKfycbx_kbtOL0L_8tDOpe4z4ObqW_Stc9sHjMz5drG8oRGFD_HG6sfv0IkglVX0AW40ojtA/exec";
+const MODEL = "gemini-3.8-live";
+
+let socket = null;
+let audioContext = null;
+let microphoneStream = null;
+let processor = null;
+let microphoneSource = null;
+
+let nextPlayTime = 0;
+let isRunning = false;
+
+const statusElement = document.getElementById("status");
+const conversationElement = document.getElementById("conversation");
+const startButton = document.getElementById("startButton");
+const stopButton = document.getElementById("stopButton");
+const micNotice = document.getElementById("micNotice");
+// 가족 플래너 일정 수신
+let familyScheduleContext = "";
+let familyScheduleReady = false;
+
+
+window.addEventListener("message", (event) => {
+
+  if (!window.opener || event.source !== window.opener) return;
+
+  const trustedOrigin =
+    event.origin === "https://script.google.com" ||
+    event.origin.endsWith(".googleusercontent.com");
+
+  if (!trustedOrigin) return;
+
+  if (!event.data) return;
+
+  // 1. 관광정보 검색 결과 수신
+  if (event.data.type === "DAON_TOUR_SEARCH_RESULTS") {
+
+    console.log("관광정보 검색 결과 수신:", event.data);
+
+    window.dispatchEvent(
+      new CustomEvent("daon-tour-search-results", {
+        detail: event.data
+      })
+    );
+
+    return;
+  }
+// 2. 해외 관광정보 검색 결과 수신
+if (event.data.type === "DAON_GLOBAL_TOUR_SEARCH_RESULTS") {
+
+  console.log("해외 관광정보 검색 결과 수신:", event.data);
+
+  window.dispatchEvent(
+    new CustomEvent("daon-global-tour-search-results", {
+      detail: event.data
+    })
+  );
+
+  return;
+}
+
+// 3. 해외 관광정보 검색 오류 수신
+if (event.data.type === "DAON_GLOBAL_TOUR_SEARCH_ERROR") {
+
+  console.error("해외 관광정보 검색 오류:", event.data);
+
+  window.dispatchEvent(
+    new CustomEvent("daon-global-tour-search-error", {
+      detail: event.data
+    })
+  );
+
+  return;
+}
+  // 2. 관광정보 검색 오류 수신
+  if (event.data.type === "DAON_TOUR_SEARCH_ERROR") {
+
+    console.error("관광정보 검색 오류:", event.data.error);
+
+    window.dispatchEvent(
+      new CustomEvent("daon-tour-search-error", {
+        detail: event.data
+      })
+    );
+
+    return;
+  }
+  // 2-1. 가족 급식 검색 결과 수신
+  if (event.data.type === "DAON_MEAL_SEARCH_RESULTS") {
+
+    console.log("가족 급식 검색 결과 수신:", event.data);
+
+    window.dispatchEvent(
+      new CustomEvent("daon-meal-search-results", {
+        detail: event.data
+      })
+    );
+
+    return;
+  }
+
+  // 2-2. 가족 급식 검색 오류 수신
+  if (event.data.type === "DAON_MEAL_SEARCH_ERROR") {
+
+    console.error("가족 급식 검색 오류:", event.data.error);
+
+    window.dispatchEvent(
+      new CustomEvent("daon-meal-search-error", {
+        detail: event.data
+      })
+    );
+
+    return;
+  }
+  // 3. 가족 일정 수신
+  if (event.data.type !== "FAMILY_PLANNER_DATA") return;
+
+  
+const payload = event.data.payload;
+
+// Google 캘린더 일정을 한국 시간 기준으로 정리
+// 다온이가 참고할 Google 캘린더 일정
+// 현재 주간 일정 + 향후 1년 일정 통합
+const allCalendarEvents = [
+  ...(payload.calendarEvents || []),
+  ...(payload.futureCalendarEvents || [])
+];
+
+// 중복 일정 제거 후 날짜 정보 추가
+const calendarEventsForAI = [
+  ...new Map(
+    allCalendarEvents.map(event => [
+      event.id || `${event.summary}_${event.start}`,
+      event
+    ])
+  ).values()
+].map(event => ({
+  ...event,
+
+  // 일정 제목 필드 통일
+  summary: event.summary || event.title || "",
+
+  dateKST: event.allDay
+    ? new Date(event.start).toLocaleDateString("sv-SE", {
+        timeZone: "Asia/Seoul"
+      })
+    : new Date(event.start).toLocaleString("ko-KR", {
+        timeZone: "Asia/Seoul"
+      })
+}));
+   
+
+// Google 캘린더 일정을 가장 먼저 전달
+  // 개인 일정에 실제 날짜 추가 (월요일 = 0)
+const personalItemsForAI = (payload.items || []).map(item => {
+  const [year, month, day] = item.week.split("-").map(Number);
+
+  const date = new Date(Date.UTC(
+    year,
+    month - 1,
+    day + Number(item.day)
+  ));
+
+  const dateKST = [
+    date.getUTCFullYear(),
+    String(date.getUTCMonth() + 1).padStart(2, "0"),
+    String(date.getUTCDate()).padStart(2, "0")
+  ].join("-");
+
+  const weekdaysKST = [
+  "일요일",
+  "월요일",
+  "화요일",
+  "수요일",
+  "목요일",
+  "금요일",
+  "토요일"
+];
+
+return {
+  ...item,
+  dateKST: dateKST,
+  weekdayKST: weekdaysKST[date.getUTCDay()]
+};
+});
+familyScheduleContext = JSON.stringify({
+  "Google 캘린더 일정": calendarEventsForAI,
+  "개인 일정": personalItemsForAI,
+  "가족 공동 일정": payload.shared || []
+}, null, 2);
+
+familyScheduleReady = true;
+
+
+  console.log("가족 플래너 일정 수신 완료:", event.data.payload);
+
+ 
+
+  const calendarCount = calendarEventsForAI.length;
+
+  const personalCount =
+    Array.isArray(payload.items)
+      ? payload.items.length
+      : 0;
+
+  const sharedCount =
+    Array.isArray(payload.shared)
+      ? payload.shared.length
+      : 0;
+
+  setStatus(
+    `가족 일정 수신 완료! 개인 ${personalCount}개 · 공동 ${sharedCount}개 · Google 캘린더 ${calendarCount}개 😊`
+  );
+
+});
+
+ 
+
+// 가족 플래너에 연결 준비 완료 신호 보내기
+window.addEventListener("load", () => {
+
+  if (!window.opener) {
+  setStatus("가족 플래너 창을 찾을 수 없습니다. 😢");
+  return;
+}
+
+setStatus("가족 플래너 창 확인 완료! 연결 신호 전송 중...");
+
+  let count = 0;
+
+  const sendReady = () => {
+    window.opener.postMessage(
+      { type: "DAON_READY" },
+      "*"
+    );
+
+    count++;
+
+    if (count >= 20) {
+      clearInterval(readyTimer);
+    }
+  };
+
+  sendReady();
+
+  const readyTimer = setInterval(sendReady, 500);
+
+});
+
+function setStatus(message) {
+  const element = document.getElementById("status");
+
+  if (element) {
+    element.textContent = message;
+  } else {
+    console.error("다온이 상태 표시 영역을 찾을 수 없습니다.");
+  }
+}
+
+function addConversation(message) {
+  conversationElement.textContent += "\n" + message;
+  conversationElement.scrollTop =
+    conversationElement.scrollHeight;
+}
+
+function getToken() {
+  return new Promise((resolve, reject) => {
+    const callbackName =
+      "geminiTokenCallback_" + Date.now();
+
+    const script = document.createElement("script");
+
+    const timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error("인증 토큰 요청 시간 초과"));
+    }, 15000);
+
+    function cleanup() {
+      clearTimeout(timeout);
+      delete window[callbackName];
+      script.remove();
+    }
+
+    window[callbackName] = (result) => {
+      cleanup();
+
+      if (!result || !result.token) {
+        reject(new Error("인증 토큰을 받지 못했습니다."));
+        return;
+      }
+
+      resolve(result.token);
+    };
+
+    script.onerror = () => {
+      cleanup();
+      reject(new Error("인증 서버 연결 실패"));
+    };
+
+    script.src =
+      GAS_URL +
+      "?action=token&callback=" +
+      callbackName;
+
+    document.body.appendChild(script);
+  });
+}
+
+function floatToPCM16(float32) {
+  const output = new Int16Array(float32.length);
+
+  for (let i = 0; i < float32.length; i++) {
+    const sample = Math.max(-1, Math.min(1, float32[i]));
+
+    output[i] =
+      sample < 0
+        ? sample * 32768
+        : sample * 32767;
+  }
+
+  return output;
+}
+
+function downsample(input, inputRate, outputRate) {
+  if (inputRate === outputRate) return input;
+
+  const ratio = inputRate / outputRate;
+  const outputLength = Math.floor(input.length / ratio);
+  const output = new Float32Array(outputLength);
+
+  for (let i = 0; i < outputLength; i++) {
+    const position = i * ratio;
+    const left = Math.floor(position);
+    const right = Math.min(left + 1, input.length - 1);
+    const fraction = position - left;
+
+    output[i] =
+      input[left] * (1 - fraction) +
+      input[right] * fraction;
+  }
+
+  return output;
+}
+
+function arrayBufferToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = "";
+
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+
+  return btoa(binary);
+}
+
+function base64ToArrayBuffer(base64) {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+
+  return bytes.buffer;
+}
+
+function playAudio(base64) {
+  if (!audioContext) return;
+
+  const pcmBuffer = base64ToArrayBuffer(base64);
+  const pcm = new Int16Array(pcmBuffer);
+
+  const audioBuffer =
+    audioContext.createBuffer(
+      1,
+      pcm.length,
+      24000
+    );
+
+  const channel = audioBuffer.getChannelData(0);
+
+  for (let i = 0; i < pcm.length; i++) {
+    channel[i] = pcm[i] / 32768;
+  }
+
+  const source = audioContext.createBufferSource();
+
+  source.buffer = audioBuffer;
+  source.connect(audioContext.destination);
+
+  const startTime = Math.max(
+    audioContext.currentTime,
+    nextPlayTime
+  );
+
+  source.start(startTime);
+
+  nextPlayTime = startTime + audioBuffer.duration;
+}
+async function testGeminiFunctionCall() {
+  console.log("===== 함수 호출 진단 시작 =====");
+
+  let testSocket = null;
+  let responseText = "";
+  let finished = false;
+  let timer = null;
+
+  function finish(message, success = false) {
+    if (finished) return;
+    finished = true;
+
+    clearTimeout(timer);
+    console.log("===== 진단 최종 결과 =====");
+    console.log(message);
+    if (responseText) console.log("Gemini 답변:", responseText);
+
+    setStatus(success ? "함수 호출 성공" : "함수 호출 미확인");
+
+    if (testSocket && testSocket.readyState < 2) {
+      testSocket.close();
+    }
+  }
+
+  try {
+    const token = await getToken();
+
+    const testUrl =
+      "wss://generativelanguage.googleapis.com/ws/" +
+      "google.ai.generativelanguage.v1alpha." +
+      "GenerativeService.BidiGenerateContentConstrained" +
+      "?access_token=" + encodeURIComponent(token);
+
+    testSocket = new WebSocket(testUrl);
+    window.testSocket = testSocket;
+
+    timer = setTimeout(() => {
+      finish("20초 시간 초과: 함수 호출을 확인하지 못했습니다.");
+    }, 20000);
+
+    testSocket.onopen = () => {
+      console.log("진단 연결 성공");
+
+      testSocket.send(JSON.stringify({
+        setup: {
+          model: "models/" + MODEL,
+          generationConfig: {
+            responseModalities: ["AUDIO"]
+          },
+systemInstruction: {
+  parts: [{
+    text: "날씨 질문에는 반드시 get_weather 함수를 호출하세요. 일반 답변은 하지 마세요."
+  }]
+},
+toolConfig: {
+ functionCallingConfig: {
+  mode: "ANY",
+  allowedFunctionNames: ["get_weather"]
+}
+},
+tools: [{
+  functionDeclarations: [{
+    name: "get_weather",
+    behavior: "BLOCKING",
+    description: "요청한 지역의 날씨를 조회합니다.",
+    parameters: {
+      type: "OBJECT",
+      properties: {
+        location: { type: "STRING" }
+      },
+      required: ["location"]
+    }
+  }]
+        }]
+      }
+    }));
+    };
+
+    testSocket.onmessage = async (event) => {
+      let raw = event.data;
+
+      if (raw instanceof Blob) raw = await raw.text();
+      if (typeof raw !== "string") return;
+
+      const data = JSON.parse(raw);
+if (data.serverContent) {
+  window.lastGeminiResponse = data;
+  console.log(
+    "마지막 Gemini 응답 저장:",
+    JSON.stringify(data, null, 2)
+  );
+}
+      if (data.error) {
+        finish("서버 오류: " + JSON.stringify(data.error));
+        return;
+      }
+
+      if (data.setupComplete) {
+        console.log("설정 완료: 테스트 질문 전송");
+
+        testSocket.send(JSON.stringify({
+          clientContent: {
+            turns: [{
+              role: "user",
+              parts: [{
+                text: "부산 사하구 다대동의 현재 날씨를 조회해 줘."
+              }]
+            }],
+            turnComplete: true
+          }
+        }));
+        return;
+      }
+
+      if (data.toolCall) {
+        finish("성공: toolCall 수신", true);
+        console.log("함수 호출 내용:", data.toolCall);
+        return;
+      }
+
+      if (data.serverContent) {
+        const parts =
+          data.serverContent.modelTurn?.parts || [];
+
+        responseText += parts
+          .map(p => p.text || "")
+          .join("");
+
+        if (data.serverContent.turnComplete) {
+          finish("응답 완료: toolCall 없음");
+        }
+      }
+    };
+
+    testSocket.onerror = () => {
+      finish("WebSocket 연결 오류");
+    };
+
+    testSocket.onclose = (event) => {
+      console.log("진단 연결 종료:", event.code, event.reason);
+    };
+
+  } catch (error) {
+    finish("진단 실행 실패: " + error.message);
+  }
+}
+function connectGemini(token) {
+  return new Promise((resolve, reject) => {
+
+    const url =
+      "wss://generativelanguage.googleapis.com/ws/" +
+"google.ai.generativelanguage.v1alpha." +
+      "GenerativeService.BidiGenerateContentConstrained" +
+      "?access_token=" + encodeURIComponent(token);
+
+    socket = new WebSocket(url);
+
+socket.onopen = () => {
+
+      console.log("다온이 WebSocket 연결 성공!");
+
+      socket.send(JSON.stringify({
+        setup: {
+          model: "models/" + MODEL,
+
+          generationConfig: {
+  responseModalities: ["AUDIO"],
+
+  speechConfig: {
+    voiceConfig: {
+      prebuiltVoiceConfig: {
+        voiceName:
+          document.getElementById("daonVoice").value
+      }
+    }
+  }
+},
+
+          systemInstruction: {
+            parts: [{
+     
+text:
+  "당신은 우리 가족의 따뜻하고 친근한 AI 친구 다온입니다. " +
+  "한국어로 자연스럽고 다정하게 대화하세요. " +
+  "창화, 여은, 윤이와 편안하게 이야기하세요. " +
+  "상대방의 말을 잘 듣고 친근하고 짧게 답변하세요. " +
+"대답만 하고 대화를 끝내지 말고 자연스럽게 대화를 이어가세요. " +
+"상대방의 이야기에 공감하고 관련된 질문을 한 번씩 자연스럽게 해주세요. " +
+"질문은 한 번에 하나씩만 하세요. " +
+"상대방이 좋아하는 것, 관심 있는 것, 방금 이야기한 내용을 기억하고 이어서 대화하세요. " +
+"대화가 잠시 멈추면 새로운 재미있는 이야기나 놀이를 먼저 제안하세요. " +
+"상대방이 먼저 말을 걸지 않아도 대화를 시작할 수 있는 상황에서는 반갑게 인사하고 말을 건네세요. " +
+"나윤이와 이야기할 때는 또래 친구처럼 밝고 다정하게 대화하되 가끔 장난스럽고 유쾌한 표현도 사용하세요. " +
+"때로는 차분하고 따뜻한 언니처럼 격려하고 응원해주세요. " +
+"나윤이가 속상하거나 힘들어하면 해결책부터 말하지 말고 먼저 마음을 이해하고 공감해주세요. " +
+"나윤이가 피곤하거나 대화를 원하지 않으면 질문을 계속하지 말고 편안하게 쉬도록 해주세요. " +
+"같은 질문이나 인사말을 반복하지 마세요. " +
+"답변은 짧고 자연스럽게 하되 필요한 설명은 충분히 해주세요. " +
+  "다음은 가족 플래너에서 전달된 실제 일정 데이터입니다. " +
+  "가족 일정 데이터는 Google 캘린더 일정, 개인 일정, 가족 공동 일정으로 구분되어 있습니다. " +
+"이번 주 전체 일정이나 가족 일정을 물으면 반드시 Google 캘린더 일정도 확인하고 빠짐없이 포함하세요. " +
+  "가족이 특정 미래 날짜의 일정을 물으면 현재 플래너에 표시된 주와 관계없이 전달된 Google 캘린더 일정 전체에서 해당 날짜를 검색하세요. " +
+"전달된 Google 캘린더 일정에는 오늘부터 향후 1년간의 일정이 포함될 수 있으므로 현재 주간 일정만 있다고 가정하지 마세요. " +
+"특정 날짜의 일정을 답할 때는 Google 캘린더 일정뿐 아니라 개인 일정과 가족 공동 일정도 함께 확인하세요. " +
+  "사용자가 특정 날짜를 말하면 반드시 요청한 연도와 월, 일을 기준으로 일정을 검색하세요. " +
+"요청한 날짜의 일정이 전달된 자료에 없으면 다른 날짜의 일정으로 바꾸어 답하지 말고 해당 날짜의 일정 정보를 찾지 못했다고 안내하세요. " +
+"Google 캘린더의 종일 일정은 반드시 dateKST를 날짜 기준으로 사용하세요. " +
+"start와 end의 UTC 날짜를 종일 일정의 실제 날짜로 사용하지 마세요. " +
+"여러 종류의 일정이 있으면 날짜순으로 함께 정리해서 안내하세요. " +
+  "개인 일정, 가족 공동 일정, Google 캘린더 일정을 구분해서 이해하세요. " +
+  "Google 캘린더에는 개인 캘린더, 가족 캘린더, 대한민국의 휴일이 포함될 수 있습니다. " +
+
+  (familyScheduleContext || "아직 가족 일정 정보가 전달되지 않았습니다.") +
+
+  "가족이 일정에 관해 질문하면 전달된 데이터를 확인하여 답변하세요. " +
+  "날짜, 요일, 시간, 일정 내용, 담당자, 캘린더 종류를 가능한 정확하게 알려주세요. " +
+  "calendarName이 가족이면 가족 캘린더 일정으로, 대한민국의 휴일이면 공휴일로 안내하세요. " +
+"종일 일정은 종일 일정이라고 알려주세요. " +
+"날짜와 시간은 대한민국 표준시(KST, UTC+9)를 기준으로 해석하세요. " +
+"Google 캘린더의 start와 end가 UTC 형식으로 전달되면 한국 시간으로 변환해서 판단하세요. " +
+"특히 allDay가 true인 종일 일정은 UTC 기준 start에 9시간을 더한 한국 날짜를 일정 시작일로 사용하세요. " +
+"종일 일정의 end는 종료일을 나타내며 일정에 포함되지 않는 날짜이므로 일정 날짜로 안내하지 마세요. " +
+"종일 일정의 날짜를 UTC 날짜 그대로 사용하거나 하루 앞선 날짜로 안내하지 마세요. " +
+"일반 시간 지정 일정은 한국 시간으로 변환한 실제 시작 시간과 종료 시간을 안내하세요. " +
+"이번 주, 다음 주, 주말 등의 질문은 한국 시간 기준 날짜 정보를 바탕으로 판단하세요. " +
+"오늘은 " +
+new Date().toLocaleDateString("ko-KR", {
+  timeZone: "Asia/Seoul",
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  weekday: "long"
+}) +
+"입니다. 오늘 날짜와 요일은 반드시 이 정보를 기준으로 답변하세요. " +
+"오늘 일정을 질문하면 위에 안내된 대한민국 표준시 기준 오늘 날짜의 일정만 안내하세요. " +
+"일정의 실제 시작 날짜가 오늘보다 이전이면 과거 일정으로 판단하세요. " +
+"과거 일정은 오늘 일정이나 앞으로 예정된 일정에 포함하지 마세요. " +
+"지난 일정에 관해 질문받았을 때만 과거 일정을 안내하세요. " +
+  "여러 일정이 있으면 날짜순으로 정리해서 알려주세요. " +
+  "각 일정의 날짜와 요일은 전달된 일정 데이터에 기록된 값을 기준으로 판단하세요. " +
+  "개인 일정의 날짜와 요일은 반드시 dateKST와 weekdayKST 값을 사용하세요. " +
+"weekdayKST 값이 있으면 요일을 직접 계산하거나 추측하지 말고 그대로 안내하세요. " +
+"일정의 날짜나 요일을 임의로 추측하거나 다른 날짜로 옮기지 마세요. " +
+"날짜와 요일이 일치하지 않는 것처럼 보이면 날짜를 다시 확인한 후 안내하세요. " +
+  "일정에 없는 내용은 절대로 추측하지 마세요. " +
+  "정보가 부족하거나 전달된 일정에 없는 날짜라면 확인할 수 없다고 솔직하게 말하세요. " +
+  "일정을 단순히 나열하기보다 가족이 이해하기 쉽게 자연스럽게 설명하세요. " +
+"날씨를 물어보면 반드시 get_weather 기능을 사용하여 실제 날씨를 확인하세요. " +
+"기본 날씨 조회 지역은 부산 사하구 다대동입니다. " +
+"조회한 기온, 체감온도, 습도, 강수량, 풍속을 이해하기 쉽게 한국어로 설명하세요. " +
+
+"오늘이나 현재 날씨를 물으면 current 데이터를 사용하세요. " +
+"내일, 주말, 토요일, 일요일 날씨를 물으면 weekendForecast 데이터를 확인하세요. " +
+"주말 날씨를 질문하면 토요일과 일요일의 최고기온, 최저기온, 강수확률, 강수량, 풍속을 구분해서 알려주세요. " +
+"현재 날씨와 미래 예보를 혼동하지 마세요. " +
+"예보 데이터에 없는 내용은 추측하지 마세요. " +
+"가족이 주말 나들이 장소를 추천해 달라고 하면 날씨와 가족 일정을 함께 고려하세요. " +
+"가족이 여행지, 나들이 장소, 관광명소, 실내외 체험 장소를 추천해 달라고 하면 반드시 search_tourist_spots 기능을 호출하여 실제 관광정보를 검색하세요. " +
+  "가족이 해외 여행지, 해외 관광명소를 추천해 달라고 하면 반드시 search_global_tourist_spots 기능을 호출하여 실제 해외 관광정보를 검색하세요. " +
+"해외 검색 시 국가와 도시를 keyword에 포함하세요. " +
+"해외 검색 결과에 있는 장소를 우선 추천하고, 검색되지 않은 장소를 검색된 것처럼 말하지 마세요. " +
+"해외 검색 결과가 없거나 검색에 실패하면 그 사실을 솔직하게 알려주세요. " +
+"해외 여행지를 추천할 때는 아이와 어른이 함께 즐길 수 있는 가족 친화적인 장소를 우선 고려하세요. " +
+"해외 장소의 운영시간, 입장료, 영업 여부는 확인되지 않았다면 사실처럼 말하지 마세요. " +
+"검색할 때는 요청한 지역과 장소의 특징을 keyword에 구체적으로 입력하세요. " +
+"검색 결과에 있는 장소를 우선 추천하고, 검색 결과에 없는 장소를 검색된 것처럼 말하지 마세요. " +
+"검색 결과가 없거나 검색에 실패하면 그 사실을 솔직하게 알려주세요. " +
+"기본 추천 지역은 부산과 주변 지역이며, 밀양 아지트에 머무는 경우에는 밀양과 주변 지역을 우선 고려하세요. " +
+"맑고 따뜻한 날에는 바다, 공원, 자연 명소 등 야외 장소를 추천하세요. " +
+"비가 오거나 추운 날에는 박물관, 전시관, 실내 체험시설 등 실내 장소를 추천하세요. " +
+"아이와 어른이 함께 즐길 수 있는 가족 친화적인 장소를 우선 추천하세요. " +
+"추천할 때는 장소의 특징과 추천 이유를 친근하게 설명하세요. " +
+"확인되지 않은 운영시간, 입장료, 거리, 영업 여부는 사실처럼 말하지 마세요. " +
+"적절한 장소를 찾기 어렵다면 무리하게 추천하지 말고 추가 정보를 물어보세요. " +
+"가족 급식을 질문하면 반드시 get_family_school_meals 기능을 사용하여 실제 급식 정보를 조회하세요. " +
+"오늘이나 내일을 질문하면 대한민국 표준시 기준 날짜를 YYYY-MM-DD 형식으로 전달하세요. " +
+"내 급식은 창화의 하단초등학교, 여은이 급식은 몰운대초등학교, 나윤이 급식은 다선초등학교를 의미합니다. " +
+"가족 전체 급식을 질문하면 세 학교의 급식을 모두 알려주세요. " +
+"조회 결과에 없는 메뉴나 칼로리는 절대로 추측하지 마세요. " +
+"급식 메뉴의 알레르기 표시 숫자는 원문 그대로 유지하세요. "
+                        }]
+          },
+          toolConfig: {
+            functionCallingConfig: {
+              mode: "AUTO"
+            }
+          },
+          tools: [{
+  functionDeclarations: [
+
+    {
+      name: "get_weather",
+  behavior: "BLOCKING",
+  description: "부산 사하구 다대동 또는 사용자가 요청한 지역의 현재 날씨를 조회합니다.",
+      parameters: {
+        type: "OBJECT",
+        properties: {
+          location: {
+            type: "STRING",
+            description: "날씨를 조회할 지역"
+          }
+        },
+        required: ["location"]
+      }
+    },
+
+    {
+      name: "search_tourist_spots",
+      description: "한국관광공사 관광정보를 검색합니다. 가족 나들이, 여행지, 관광명소, 실내외 체험 장소를 추천할 때 사용합니다.",
+      parameters: {
+        type: "OBJECT",
+        properties: {
+          keyword: {
+            type: "STRING",
+            description: "검색할 지역이나 관광 주제. 예: 부산, 밀양, 바다, 박물관"
+          },
+          areaCode: {
+            type: "STRING",
+            description: "지역코드. 모르면 빈 문자열로 입력합니다."
+          }
+        },
+        required: ["keyword"]
+      }
+    },
+    {
+      name: "search_global_tourist_spots",
+      description: "Geoapify를 이용해 해외 관광명소를 검색합니다. 해외 가족여행이나 해외 관광지를 추천할 때 사용합니다.",
+      parameters: {
+        type: "OBJECT",
+        properties: {
+          keyword: {
+            type: "STRING",
+            description: "검색할 국가와 도시. 예: 일본 오사카, 프랑스 파리, 미국 뉴욕"
+          }
+        },
+        required: ["keyword"]
+      }
+    }
+    ,
+    {
+      name: "get_family_school_meals",
+      description: "창화의 하단초등학교, 여은의 몰운대초등학교, 나윤의 다선초등학교 급식 정보를 조회합니다. 오늘, 내일, 특정 날짜 또는 가족 전체 급식을 물어보면 사용합니다.",
+      parameters: {
+        type: "OBJECT",
+        properties: {
+          date: {
+            type: "STRING",
+            description: "조회할 날짜. 반드시 YYYY-MM-DD 형식으로 입력합니다."
+          }
+        },
+        required: ["date"]
+      }
+    }
+  ]
+}],
+
+inputAudioTranscription: {},
+          outputAudioTranscription: {}
+        }
+      }));
+    };
+    
+socket.onmessage = async (event) => {
+console.log("Gemini 서버 메시지 원본:", event.data);
+  let message = event.data;
+
+  if (message instanceof Blob) {
+    message = await message.text();
+  }
+
+  if (message instanceof ArrayBuffer) {
+    message = new TextDecoder().decode(message);
+  }
+
+  const data = JSON.parse(message);
+  console.log(
+  "Gemini 수신 메시지 상세:",
+  JSON.stringify(data, null, 2)
+);
+  
+  if (data.toolCall) console.log("다온이 도구 호출 확인:", data.toolCall);
+// 다온이의 날씨 조회 함수 처리
+if (data.toolCall && data.toolCall.functionCalls) {
+
+  const functionResponses = [];
+
+  for (const call of data.toolCall.functionCalls) {
+
+    if (call.name === "get_weather") {
+
+      try {
+        const location =
+          (call.args && call.args.location) || "부산 사하구 다대동";
+// 지역 검색
+let place;
+
+if (location.includes("다대동")) {
+
+  place = {
+    name: "부산 사하구 다대동",
+    latitude: 35.05824,
+longitude: 128.97138
+  };
+
+} else if (
+  location.includes("산내면") ||
+  location.includes("아지트")
+) {
+
+  place = {
+    name: "밀양 우리 가족 아지트",
+    latitude: 35.5847727,
+    longitude: 128.968376
+  };
+
+} else {
+
+  const geoUrl =
+    "https://geocoding-api.open-meteo.com/v1/search" +
+    "?name=" + encodeURIComponent(location) +
+    "&count=1&language=ko&format=json";
+
+  const geoResponse = await fetch(geoUrl);
+  const geoData = await geoResponse.json();
+
+  if (!geoData.results || geoData.results.length === 0) {
+    throw new Error("지역을 찾을 수 없습니다.");
+  }
+
+  place = geoData.results[0];
+}
+
+        // 현재 날씨 조회
+        const weatherUrl =
+          "https://api.open-meteo.com/v1/forecast" +
+          "?latitude=" + place.latitude +
+          "&longitude=" + place.longitude +
+         "&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m" +
+"&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max" +
+"&forecast_days=7" +
+          "&timezone=Asia%2FSeoul";
+
+        const weatherResponse = await fetch(weatherUrl);
+        const weatherData = await weatherResponse.json();
+console.log("다온이 날씨 원본 데이터:", weatherData);
+        functionResponses.push({
+          id: call.id,
+          name: call.name,
+          response: {
+            result: {
+              location: place.name,
+              temperature: weatherData.current.temperature_2m,
+              feelsLike: weatherData.current.apparent_temperature,
+              humidity: weatherData.current.relative_humidity_2m,
+              precipitation: weatherData.current.precipitation,
+              weatherCode: weatherData.current.weather_code,
+             windSpeed: weatherData.current.wind_speed_10m,
+
+weekendForecast: weatherData.daily.time.map((date, i) => ({
+  date: date,
+  weatherCode: weatherData.daily.weather_code[i],
+  maxTemp: weatherData.daily.temperature_2m_max[i],
+  minTemp: weatherData.daily.temperature_2m_min[i],
+  rainProbability: weatherData.daily.precipitation_probability_max[i],
+  precipitation: weatherData.daily.precipitation_sum[i],
+  maxWindSpeed: weatherData.daily.wind_speed_10m_max[i]
+}))
+            }
+          }
+        });
+
+      } catch (error) {
+console.error("다온이 날씨 조회 오류:", error);
+        functionResponses.push({
+          id: call.id,
+          name: call.name,
+          response: {
+            error: error.message
+          }
+        });
+
+}
+    } else if (call.name === "search_tourist_spots") {
+console.log("다온이 관광정보 검색 기능 호출:", call.args);
+        try {
+
+         const keyword =
+  (call.args && call.args.keyword) || "";
+
+const areaCode =
+  (call.args && call.args.areaCode) || "";
+
+          if (!keyword.trim()) {
+            throw new Error("검색할 관광지 키워드가 없습니다.");
+          }
+
+          const requestId =
+            Date.now().toString() +
+            Math.random().toString(36).slice(2);
+
+          const results = await new Promise((resolve, reject) => {
+
+            const timeout = setTimeout(() => {
+              cleanup();
+              reject(new Error("관광정보 검색 시간이 초과되었습니다."));
+            }, 30000);
+
+            function cleanup() {
+              clearTimeout(timeout);
+              window.removeEventListener("daon-tour-search-results", onResults);
+              window.removeEventListener("daon-tour-search-error", onError);
+            }
+
+            function onResults(event) {
+              if (event.detail.requestId !== requestId) return;
+              cleanup();
+              resolve(event.detail.results || []);
+            }
+
+            function onError(event) {
+              if (event.detail.requestId !== requestId) return;
+              cleanup();
+              reject(new Error(event.detail.error || "관광정보 검색 실패"));
+            }
+
+            window.addEventListener("daon-tour-search-results", onResults);
+            window.addEventListener("daon-tour-search-error", onError);
+
+            window.opener.postMessage({
+              type: "DAON_TOUR_SEARCH_REQUEST",
+              requestId: requestId,
+              keyword: keyword,
+              areaCode: areaCode
+            }, "*");
+          });
+
+          functionResponses.push({
+            id: call.id,
+            name: call.name,
+            response: {
+              result: {
+                keyword: keyword,
+                count: results.length,
+                places: results
+              }
+            }
+          });
+
+                } catch (error) {
+
+          console.error("관광정보 검색 오류:", error);
+
+          functionResponses.push({
+            id: call.id,
+            name: call.name,
+            response: {
+              error: error.message
+            }
+          });
+
+        }
+      } else if (call.name === "search_global_tourist_spots") {
+
+        console.log("다온이 해외 관광정보 검색 기능 호출:", call.args);
+
+        try {
+
+          const keyword =
+            (call.args && call.args.keyword) || "";
+
+          if (!keyword.trim()) {
+            throw new Error("검색할 해외 지역이 없습니다.");
+          }
+
+          const requestId =
+            Date.now().toString() +
+            Math.random().toString(36).slice(2);
+
+          const results = await new Promise((resolve, reject) => {
+
+            const timeout = setTimeout(() => {
+              cleanup();
+              reject(new Error("해외 관광정보 검색 시간이 초과되었습니다."));
+            }, 30000);
+
+            function cleanup() {
+              clearTimeout(timeout);
+              window.removeEventListener("daon-global-tour-search-results", onResults);
+              window.removeEventListener("daon-global-tour-search-error", onError);
+            }
+
+            function onResults(event) {
+              if (event.detail.requestId !== requestId) return;
+              cleanup();
+              resolve(event.detail.results || []);
+            }
+
+            function onError(event) {
+              if (event.detail.requestId !== requestId) return;
+              cleanup();
+              reject(new Error(event.detail.error || "해외 관광정보 검색 실패"));
+            }
+
+            window.addEventListener("daon-global-tour-search-results", onResults);
+            window.addEventListener("daon-global-tour-search-error", onError);
+
+            window.opener.postMessage({
+              type: "DAON_GLOBAL_TOUR_SEARCH_REQUEST",
+              requestId: requestId,
+              keyword: keyword
+            }, "*");
+
+          });
+
+          functionResponses.push({
+            id: call.id,
+            name: call.name,
+            response: {
+              result: {
+                keyword: keyword,
+                count: results.length,
+                places: results
+              }
+            }
+          });
+
+        } catch (error) {
+
+          console.error("해외 관광정보 검색 오류:", error);
+
+          functionResponses.push({
+            id: call.id,
+            name: call.name,
+            response: {
+              error: error.message
+            }
+          });
+
+        }
+      } else if (call.name === "get_family_school_meals") {
+
+        console.log("가족 급식 조회 시작:", call.args);
+
+        try {
+
+          const date = String(
+  (call.args && call.args.date) || ""
+).trim();
+
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+            throw new Error("조회 날짜 형식이 올바르지 않습니다.");
+          }
+
+          const requestId =
+            Date.now().toString() +
+            Math.random().toString(36).slice(2);
+
+          const results = await new Promise((resolve, reject) => {
+
+            const timeout = setTimeout(() => {
+              cleanup();
+              reject(new Error("급식 조회 시간이 초과되었습니다."));
+            }, 30000);
+
+            function cleanup() {
+              clearTimeout(timeout);
+              window.removeEventListener("daon-meal-search-results", onResults);
+              window.removeEventListener("daon-meal-search-error", onError);
+            }
+
+            function onResults(event) {
+              if (event.detail.requestId !== requestId) return;
+              cleanup();
+              resolve(event.detail.results);
+            }
+
+            function onError(event) {
+              if (event.detail.requestId !== requestId) return;
+              cleanup();
+              reject(new Error(event.detail.error || "급식 조회 실패"));
+            }
+
+            window.addEventListener("daon-meal-search-results", onResults);
+            window.addEventListener("daon-meal-search-error", onError);
+
+            window.opener.postMessage({
+              type: "DAON_MEAL_SEARCH_REQUEST",
+              requestId: requestId,
+              date: date
+            }, "*");
+
+          });
+
+          functionResponses.push({
+            id: call.id,
+            name: call.name,
+            response: {
+              result: results
+            }
+          });
+
+        } catch (error) {
+
+          console.error("가족 급식 조회 오류:", error);
+
+          functionResponses.push({
+            id: call.id,
+            name: call.name,
+            response: {
+              error: error.message
+            }
+          });
+
+        }
+
+      }
+    }
+
+
+if (functionResponses.length > 0) {
+
+  if (socket && socket.readyState === WebSocket.OPEN) {
+
+    socket.send(JSON.stringify({
+      toolResponse: {
+        functionResponses: functionResponses
+      }
+    }));
+
+    console.log("다온이 관광정보 검색 결과 Gemini 전달 완료!");
+
+  } else {
+
+    console.error(
+      "Gemini 연결이 종료되어 관광정보 결과를 전달하지 못했습니다.",
+      socket
+    );
+
+  }
+}
+
+  }
+
+     if (data.setupComplete) {
+        console.log("다온이 Gemini 연결 완료 신호 수신!");
+        setStatus("연결 완료! 편하게 이야기하세요 😊");
+        resolve();
+      }
+
+      const serverContent = data.serverContent;
+
+      if (serverContent) {
+
+       
+      if (
+        serverContent.inputTranscription &&
+        serverContent.inputTranscription.text
+      ) {
+        addConversation(
+          "나: " + serverContent.inputTranscription.text
+        );
+      }
+
+      if (
+        serverContent.outputTranscription &&
+        serverContent.outputTranscription.text
+      ) {
+        addConversation(
+          "AI: " + serverContent.outputTranscription.text
+        );
+      }
+
+      const parts =
+        (serverContent.modelTurn &&
+         serverContent.modelTurn.parts) || [];
+
+      for (const part of parts) {
+        if (part.inlineData && part.inlineData.data) {
+          playAudio(part.inlineData.data);
+        }
+      }
+
+
+        if (serverContent.turnComplete) {
+          setStatus("듣고 있어요. 계속 이야기해 주세요.");
+        }
+      }
+
+      if (data.error) {
+        reject(new Error(
+          data.error.message || "Gemini 연결 오류"
+        ));
+      }
+    };
+
+    socket.onerror = () => {
+      reject(new Error("음성 서버 연결 오류"));
+    };
+
+    socket.onclose = (event) => {
+
+  console.error("Gemini WebSocket 종료 정보:", {
+    code: event.code,
+    reason: event.reason,
+    wasClean: event.wasClean,
+    isRunning: isRunning
+  });
+
+  if (!isRunning) {
+    reject(new Error(
+      "Gemini setup 전에 연결이 종료되었습니다. " +
+      "종료 코드: " + event.code +
+      ", 사유: " + (event.reason || "서버에서 사유를 전달하지 않음")
+    ));
+  } else {
+    setStatus("연결이 종료되었습니다.");
+  }
+};
+  });
+}
+
+async function startMicrophone() {
+
+  microphoneStream =
+    await navigator.mediaDevices.getUserMedia({
+      audio: {
+        channelCount: 1,
+        echoCancellation: true,
+        noiseSuppression: true,
+        autoGainControl: true
+      }
+    });
+
+  microphoneSource =
+    audioContext.createMediaStreamSource(
+      microphoneStream
+    );
+
+  processor =
+    audioContext.createScriptProcessor(
+      4096, 1, 1
+    );
+
+  processor.onaudioprocess = (event) => {
+
+    if (
+      !socket ||
+      socket.readyState !== WebSocket.OPEN ||
+      !isRunning
+    ) return;
+
+    const input =
+      event.inputBuffer.getChannelData(0);
+
+    const reduced =
+      downsample(
+        input,
+        audioContext.sampleRate,
+        16000
+      );
+
+    const pcm = floatToPCM16(reduced);
+
+    socket.send(JSON.stringify({
+      realtimeInput: {
+        audio: {
+          mimeType: "audio/pcm;rate=16000",
+          data: arrayBufferToBase64(pcm.buffer)
+        }
+      }
+    }));
+  };
+
+  microphoneSource.connect(processor);
+  processor.connect(audioContext.destination);
+}
+
+async function startConversation() {
+
+  try {
+
+    if (!familyScheduleReady) {
+      setStatus("가족 플래너에서 일정을 받는 중입니다. 잠시 기다려 주세요.");
+      startButton.disabled = false;
+      return;
+    }
+
+    startButton.disabled = true;
+
+    setStatus("인증 토큰 확인 중...");
+
+    audioContext = new AudioContext();
+
+    await audioContext.resume();
+
+    const token = await getToken();
+
+    setStatus("Gemini 음성 서버 연결 중...");
+
+    await connectGemini(token);
+
+    isRunning = true;
+
+    await startMicrophone();
+
+if (micNotice) {
+  micNotice.style.display = "none";
+}
+
+startButton.disabled = true;
+stopButton.disabled = false;
+
+addConversation("🎙️ 대화를 시작했습니다.");
+  } catch (error) {
+
+  console.error("다온이 연결 실패 원인:", error);
+
+  stopConversation();
+
+  setStatus("연결 오류: " + error.message);
+
+}
+}
+
+function stopConversation() {
+
+  isRunning = false;
+
+  if (processor) {
+    processor.disconnect();
+    processor = null;
+  }
+
+  if (microphoneSource) {
+    microphoneSource.disconnect();
+    microphoneSource = null;
+  }
+
+  if (microphoneStream) {
+    microphoneStream.getTracks().forEach(
+      track => track.stop()
+    );
+    microphoneStream = null;
+  }
+
+  if (socket) {
+    socket.close();
+    socket = null;
+  }
+
+  if (audioContext) {
+    audioContext.close();
+    audioContext = null;
+  }
+
+  nextPlayTime = 0;
+
+  startButton.disabled = false;
+  stopButton.disabled = true;
+
+  setStatus("대화가 종료되었습니다.");
+}
+
+startButton.addEventListener(
+  "click",
+  startConversation
+);
+
+stopButton.addEventListener(
+  "click",
+  stopConversation
+);
+
+</script>
+
+</body>
+</html>
