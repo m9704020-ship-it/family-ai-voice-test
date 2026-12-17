@@ -1,0 +1,1337 @@
+{
+  "version": "2.0.0",
+  "week": "2026-W51",
+  "startDate": "2026-12-14",
+  "endDate": "2026-12-20",
+  "timezone": "Asia/Seoul",
+  "learners": {
+    "nayun": {
+      "learnerId": "nayun",
+      "name": "나윤",
+      "language": "en",
+      "level": "초등 3학년 기초 (2주차)",
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-12-14",
+          "weekday": "월",
+          "topic": "우리 가족 소개하기",
+          "goal": "우리 가족이 몇 명인지, 가족을 영어로 소개할 수 있어요.",
+          "phrases": [
+            {
+              "text": "There are three people in my family.",
+              "read": "데어 아 쓰리 피플 인 마이 패밀리.",
+              "ko": "우리 가족은 세 명이에요.",
+              "example": "가족 수를 소개할 때 가장 먼저 쓰는 문장이에요."
+            },
+            {
+              "text": "This is my mom and dad.",
+              "read": "디스 이즈 마이 맘 앤 대드.",
+              "ko": "이분들은 우리 엄마, 아빠예요.",
+              "example": "사진을 보여주며 가족을 소개할 때 써요."
+            },
+            {
+              "text": "We love spending time together.",
+              "read": "위 러브 스펜딩 타임 투게더.",
+              "ko": "우리는 함께 시간 보내는 걸 좋아해요.",
+              "example": "화목한 우리 가족을 자랑할 때 말해요."
+            }
+          ],
+          "dialogue": [
+            {
+              "who": "다온",
+              "text": "Tell me about your family!",
+              "ko": "너희 가족에 대해 알려줘!"
+            },
+            {
+              "who": "나윤",
+              "text": "There are three people in my family.",
+              "ko": "우리 가족은 세 명이에요."
+            },
+            {
+              "who": "다온",
+              "text": "That sounds fun! Who are they?",
+              "ko": "정말 좋겠다! 누구누구야?"
+            },
+            {
+              "who": "나윤",
+              "text": "My mom, dad, and me! We love spending time together.",
+              "ko": "엄마, 아빠, 그리고 나! 우리 함께 시간 보내는 걸 좋아해."
+            }
+          ],
+          "roleplay": "새 친구 다온이에게 우리 가족 사진을 보여주며 소개하기",
+          "quiz": [
+            {
+              "q": "'우리 가족은 세 명이에요'를 영어로 말하면?",
+              "options": [
+                "There are three people in my family.",
+                "What time is it now?",
+                "How much is this?"
+              ],
+              "answer": 0,
+              "hint": "세 명(three people)과 가족(family)을 찾아보세요!",
+              "explain": "'There are ~ people in my family.'로 가족 수를 소개할 수 있어요."
+            },
+            {
+              "q": "가족 사진을 가리키며 '이분들은 우리 엄마, 아빠예요'는?",
+              "options": [
+                "This is my mom and dad.",
+                "It is sunny and warm.",
+                "Can you help me?"
+              ],
+              "answer": 0,
+              "hint": "가까이 있는 사람이나 사진을 소개할 땐 'This is...'를 써요.",
+              "explain": "'This is my ~'는 누군가를 소개할 때 쓰는 대표 문장입니다."
+            },
+            {
+              "q": "[지난주 복습] 상대 계획이 신나 보일 때 하는 리액션은?",
+              "options": [
+                "That sounds fun!",
+                "Don't forget your umbrella.",
+                "It is three dollars."
+              ],
+              "answer": 0,
+              "hint": "지난주 일요일(Day 7)에 배운 표현이에요!",
+              "explain": "지난주에 배운 표현도 아주 잘 기억하고 있네요!"
+            }
+          ],
+          "mission": "다온이에게 우리 가족 세 사람(엄마, 아빠, 나윤)을 영어로 소개해보기!",
+          "daonTopic": "우리 가족 소개와 좋아하는 가족 활동",
+          "review": [
+            "[지난주 복습] That sounds fun! / Have a wonderful day!"
+          ]
+        },
+        {
+          "day": 2,
+          "date": "2026-12-15",
+          "weekday": "화",
+          "topic": "감정과 기분 표현하기",
+          "goal": "신나거나 피곤하거나 뿌듯할 때 내 기분을 영어로 말할 수 있어요.",
+          "phrases": [
+            {
+              "text": "I feel very happy today!",
+              "read": "아이 필 베리 해피 투데이!",
+              "ko": "오늘 기분이 정말 행복해!",
+              "example": "좋은 일이 생겼을 때 밝게 말해요."
+            },
+            {
+              "text": "I am a little tired.",
+              "read": "아임 어 리틀 타이어드.",
+              "ko": "조금 피곤해.",
+              "example": "학교나 운동을 마치고 살짝 지쳤을 때 써요."
+            },
+            {
+              "text": "Why are you so excited?",
+              "read": "와이 아 유 소 익사이티드?",
+              "ko": "왜 그렇게 신났어?",
+              "example": "친구가 들떠 보일 때 이유를 물어봐요."
+            }
+          ],
+          "dialogue": [
+            {
+              "who": "다온",
+              "text": "Why are you so excited?",
+              "ko": "왜 그렇게 신났어?"
+            },
+            {
+              "who": "나윤",
+              "text": "I feel very happy today! We are planning a trip.",
+              "ko": "오늘 기분이 정말 좋아! 여행 계획을 세우고 있거든."
+            },
+            {
+              "who": "다온",
+              "text": "That sounds fun! Are you tired?",
+              "ko": "정말 재미있겠다! 피곤하진 않아?"
+            },
+            {
+              "who": "나윤",
+              "text": "No, I am doing great, thank you!",
+              "ko": "아니, 아주 잘 지내고 있어, 고마워!"
+            }
+          ],
+          "roleplay": "하교 후 엄마, 아빠에게 오늘 학교에서 있었던 일과 기분 말하기",
+          "quiz": [
+            {
+              "q": "'오늘 기분이 정말 행복해!'를 영어로 말하면?",
+              "options": [
+                "I feel very happy today!",
+                "I am a little tired.",
+                "How is the weather?"
+              ],
+              "answer": 0,
+              "hint": "행복한(happy)을 찾아보세요!",
+              "explain": "'I feel ~' 뒤에 happy, great, excited 등 기분 단어를 넣으면 돼요."
+            },
+            {
+              "q": "살짝 지쳤을 때 '조금 피곤해'라고 말하는 표현은?",
+              "options": [
+                "I am a little tired.",
+                "I am going to the park.",
+                "Sure, no problem!"
+              ],
+              "answer": 0,
+              "hint": "조금은 a little, 피곤한은 tired예요.",
+              "explain": "'a little'을 붙이면 '조금 ~하다'라고 부드럽게 말할 수 있어요."
+            },
+            {
+              "q": "[어제 복습] '우리 가족은 세 명이에요'는?",
+              "options": [
+                "There are three people in my family.",
+                "What food do you like?",
+                "Good morning!"
+              ],
+              "answer": 0,
+              "hint": "어제 배운 가족 소개 첫 번째 문장이에요.",
+              "explain": "어제 배운 가족 소개 문장도 정확히 기억했어요!"
+            }
+          ],
+          "mission": "지금 내 기분을 'I feel ~'로 다온이에게 말해주고 이유도 짧게 이야기해보기!",
+          "daonTopic": "오늘 나의 기분과 신나는 일 이야기하기",
+          "review": [
+            "[어제 복습] There are three people in my family."
+          ]
+        },
+        {
+          "day": 3,
+          "date": "2026-12-16",
+          "weekday": "수",
+          "topic": "학교생활과 좋아하는 과목",
+          "goal": "학교에서 좋아하는 과목과 쉬는 시간에 하는 일을 말할 수 있어요.",
+          "phrases": [
+            {
+              "text": "What is your favorite subject?",
+              "read": "왓 이즈 유어 페이버릿 서브젝트?",
+              "ko": "가장 좋아하는 과목이 뭐야?",
+              "example": "친구에게 좋아하는 학교 과목을 물어볼 때"
+            },
+            {
+              "text": "My favorite subject is art.",
+              "read": "마이 페이버릿 서브젝트 이즈 아트.",
+              "ko": "내가 제일 좋아하는 과목은 미술이야.",
+              "example": "music(음악), P.E.(체육), English(영어)로 바꿔 말할 수 있어요."
+            },
+            {
+              "text": "Let's play together at break time.",
+              "read": "렛츠 플레이 투게더 앳 브레이크 타임.",
+              "ko": "쉬는 시간에 같이 놀자.",
+              "example": "친구에게 같이 놀자고 제안할 때 써요."
+            }
+          ],
+          "dialogue": [
+            {
+              "who": "다온",
+              "text": "What is your favorite subject?",
+              "ko": "가장 좋아하는 과목이 뭐야?"
+            },
+            {
+              "who": "나윤",
+              "text": "My favorite subject is art. How about you?",
+              "ko": "내가 제일 좋아하는 과목은 미술이야. 너는?"
+            },
+            {
+              "who": "다온",
+              "text": "I like English and music!",
+              "ko": "나는 영어랑 음악을 좋아해!"
+            },
+            {
+              "who": "나윤",
+              "text": "Cool! Let's play together at break time.",
+              "ko": "멋지다! 쉬는 시간에 같이 놀자."
+            }
+          ],
+          "roleplay": "교실에서 짝꿍과 좋아하는 과목과 쉬는 시간 놀이 정하기",
+          "quiz": [
+            {
+              "q": "'가장 좋아하는 과목이 뭐야?'를 영어로 물어보면?",
+              "options": [
+                "What is your favorite subject?",
+                "What time is it now?",
+                "How much is this?"
+              ],
+              "answer": 0,
+              "hint": "가장 좋아하는은 favorite, 과목은 subject예요!",
+              "explain": "'What is your favorite ~?'는 음식, 색깔, 동물에도 다 쓸 수 있어요."
+            },
+            {
+              "q": "친구에게 '쉬는 시간에 같이 놀자'라고 제안할 때는?",
+              "options": [
+                "Let's play together at break time.",
+                "Don't forget your umbrella.",
+                "I am a little tired."
+              ],
+              "answer": 0,
+              "hint": "같이 놀자는 'Let's play together'예요.",
+              "explain": "'Let's ~'로 친구에게 신나게 제안해 보세요!"
+            },
+            {
+              "q": "[어제 복습] '오늘 기분이 정말 행복해!'는?",
+              "options": [
+                "I feel very happy today!",
+                "This is my mom and dad.",
+                "It looks so delicious!"
+              ],
+              "answer": 0,
+              "hint": "어제 배운 기분 표현을 떠올려 보세요!",
+              "explain": "감정 표현도 잘 기억하고 있네요!"
+            }
+          ],
+          "mission": "내가 제일 좋아하는 과목과 쉬는 시간에 하고 싶은 놀이를 다온이에게 말해주기!",
+          "daonTopic": "다선초 3학년 학교생활과 좋아하는 과목",
+          "review": [
+            "[어제 복습] I feel very happy today!"
+          ]
+        },
+        {
+          "day": 4,
+          "date": "2026-12-17",
+          "weekday": "목",
+          "topic": "좋아하는 것과 싫어하는 것",
+          "goal": "내가 좋아하는 취미와 별로 좋아하지 않는 것을 분명히 말할 수 있어요.",
+          "phrases": [
+            {
+              "text": "Do you like drawing pictures?",
+              "read": "두 유 라이크 드로잉 픽처스?",
+              "ko": "그림 그리는 거 좋아해?",
+              "example": "친구의 취미를 물어볼 때 'Do you like ~?'를 써요."
+            },
+            {
+              "text": "Yes, I love it!",
+              "read": "예스, 아이 러브 잇!",
+              "ko": "응, 정말 좋아해!",
+              "example": "아주 좋아하는 일에 신나서 대답할 때"
+            },
+            {
+              "text": "I don't like waking up early.",
+              "read": "아이 돈 라이크 웨이킹 업 얼리.",
+              "ko": "일찍 일어나는 건 별로 안 좋아해.",
+              "example": "좋아하지 않는 것을 말할 땐 'I don't like...'를 써요."
+            }
+          ],
+          "dialogue": [
+            {
+              "who": "다온",
+              "text": "Do you like drawing pictures?",
+              "ko": "그림 그리는 거 좋아해?"
+            },
+            {
+              "who": "나윤",
+              "text": "Yes, I love it! My favorite subject is art.",
+              "ko": "응, 정말 좋아해! 제일 좋아하는 과목도 미술이야."
+            },
+            {
+              "who": "다온",
+              "text": "What do you not like?",
+              "ko": "반대로 안 좋아하는 건 뭐야?"
+            },
+            {
+              "who": "나윤",
+              "text": "I don't like waking up early on Monday!",
+              "ko": "월요일에 일찍 일어나는 건 별로 안 좋아해!"
+            }
+          ],
+          "roleplay": "다온이와 서로 좋아하는 것·싫어하는 것 맞히기 게임",
+          "quiz": [
+            {
+              "q": "무언가를 정말 좋아한다고 대답할 때 가장 신나는 표현은?",
+              "options": [
+                "Yes, I love it!",
+                "I am a little tired.",
+                "Sure, no problem!"
+              ],
+              "answer": 0,
+              "hint": "좋아하다(like)보다 더 큰 사랑(love)을 써보세요!",
+              "explain": "'Yes, I love it!'은 정말 좋아할 때 쓰는 활기찬 대답이에요."
+            },
+            {
+              "q": "'나는 ~을 별로 좋아하지 않아'라고 말할 때 앞부분은?",
+              "options": [
+                "I don't like ...",
+                "I will take ...",
+                "It is time to ..."
+              ],
+              "answer": 0,
+              "hint": "좋아하다(like) 앞에 '안 해(don't)'를 붙이면 돼요.",
+              "explain": "'I don't like ~'로 싫어하는 음식이나 활동도 자연스럽게 말할 수 있어요."
+            },
+            {
+              "q": "[3일 전 복습] '이분들은 우리 엄마, 아빠예요'는?",
+              "options": [
+                "This is my mom and dad.",
+                "What time is it?",
+                "Have a wonderful day!"
+              ],
+              "answer": 0,
+              "hint": "월요일(Day 1)에 배운 가족 소개 문장이에요.",
+              "explain": "3일 전 표현도 잊지 않고 잘 맞혔어요!"
+            }
+          ],
+          "mission": "내가 좋아하는 것 1가지(I love...)와 안 좋아하는 것 1가지(I don't like...)를 말해보기!",
+          "daonTopic": "좋아하는 놀이와 싫어하는 것 이야기하기",
+          "review": [
+            "[3일 전 복습] There are three people in my family. / This is my mom and dad."
+          ]
+        },
+        {
+          "day": 5,
+          "date": "2026-12-18",
+          "weekday": "금",
+          "topic": "보드게임과 취미 놀이",
+          "goal": "집에서 가족과 놀 때 쓸 수 있는 재미있는 영어 표현을 익혀요.",
+          "phrases": [
+            {
+              "text": "Let's play a board game!",
+              "read": "렛츠 플레이 어 보드 게임!",
+              "ko": "우리 보드게임 하자!",
+              "example": "가족이나 친구에게 놀자고 할 때 (예: 오목, 윷놀이)"
+            },
+            {
+              "text": "It is your turn now.",
+              "read": "잇 이즈 유어 턴 나우.",
+              "ko": "이제 네 차례야.",
+              "example": "게임을 하다가 상대방 순서를 알려줄 때 써요."
+            },
+            {
+              "text": "Good job! You won!",
+              "read": "굿 잡! 유 원!",
+              "ko": "잘했어! 네가 이겼어!",
+              "example": "게임이 끝난 뒤 서로 박수쳐 줄 때 써요."
+            }
+          ],
+          "dialogue": [
+            {
+              "who": "나윤",
+              "text": "Let's play a board game together!",
+              "ko": "같이 보드게임 하자!"
+            },
+            {
+              "who": "다온",
+              "text": "Yes, I love it! Who goes first?",
+              "ko": "응, 좋아! 누가 먼저 해?"
+            },
+            {
+              "who": "나윤",
+              "text": "You can go first. It is your turn now.",
+              "ko": "네가 먼저 해. 이제 네 차례야."
+            },
+            {
+              "who": "다온",
+              "text": "Thank you! Oh, good job! You won!",
+              "ko": "고마워! 와, 잘했어! 네가 이겼어!"
+            }
+          ],
+          "roleplay": "가족과 오목이나 보드게임을 하며 영어로 순서 주고받기",
+          "quiz": [
+            {
+              "q": "게임을 하다가 '이제 네 차례야'라고 말할 때는?",
+              "options": [
+                "It is your turn now.",
+                "It is seven thirty.",
+                "How is the weather?"
+              ],
+              "answer": 0,
+              "hint": "차례나 순서는 영어로 turn이에요!",
+              "explain": "'It is your turn.' / 'It is my turn.'은 게임할 때 정말 자주 써요."
+            },
+            {
+              "q": "상대방이 이겼을 때 '잘했어! 네가 이겼어!'라고 축하하는 말은?",
+              "options": [
+                "Good job! You won!",
+                "I don't know.",
+                "See you later."
+              ],
+              "answer": 0,
+              "hint": "잘했다는 'Good job!'으로 시작해요.",
+              "explain": "서로 칭찬하고 응원하면 게임이 훨씬 즐거워져요!"
+            },
+            {
+              "q": "[어제 복습] '응, 정말 좋아해!'는?",
+              "options": [
+                "Yes, I love it!",
+                "I feel sleepy.",
+                "How much is this?"
+              ],
+              "answer": 0,
+              "hint": "어제 배운 긍정 대답이에요.",
+              "explain": "어제 표현도 정확하게 기억했네요!"
+            }
+          ],
+          "mission": "오늘 가족과 오목이나 보드게임 할 때 'It is your turn!' 한 번 써먹어 보기!",
+          "daonTopic": "다온이와 말로 하는 스무고개·게임 놀이",
+          "review": [
+            "[어제 복습] Do you like drawing pictures? / Yes, I love it!"
+          ]
+        },
+        {
+          "day": 6,
+          "date": "2026-12-19",
+          "weekday": "토",
+          "topic": "여행 짐 싸기와 설레는 출발",
+          "goal": "여행 가방을 챙기며 필요한 물건들을 영어로 말할 수 있어요.",
+          "phrases": [
+            {
+              "text": "Are you ready for the trip?",
+              "read": "아 유 레디 포 더 트립?",
+              "ko": "여행 갈 준비 됐니?",
+              "example": "출발 전날이나 아침에 설레는 마음으로 물어봐요."
+            },
+            {
+              "text": "I packed my favorite snacks.",
+              "read": "아이 팩트 마이 페이버릿 스낵스.",
+              "ko": "내가 제일 좋아하는 간식을 챙겼어.",
+              "example": "가방에 물건을 넣었다고 말할 때 'I packed...'를 써요."
+            },
+            {
+              "text": "Let's take a picture together!",
+              "read": "렛츠 테이크 어 픽처 투게더!",
+              "ko": "같이 사진 찍자!",
+              "example": "여행지에서 가족사진을 남길 때 외쳐요!"
+            }
+          ],
+          "dialogue": [
+            {
+              "who": "다온",
+              "text": "Are you ready for the trip?",
+              "ko": "여행 갈 준비 됐어?"
+            },
+            {
+              "who": "나윤",
+              "text": "Yes! I packed my favorite snacks.",
+              "ko": "응! 내가 제일 좋아하는 간식을 챙겼어."
+            },
+            {
+              "who": "다온",
+              "text": "Awesome! Don't forget your warm coat.",
+              "ko": "최고다! 따뜻한 외투도 잊지 마."
+            },
+            {
+              "who": "나윤",
+              "text": "Okay! Let's take a picture together!",
+              "ko": "알겠어! 같이 사진 찍자!"
+            }
+          ],
+          "roleplay": "여행 전날 가족과 함께 캐리어에 간식과 옷 챙기기",
+          "quiz": [
+            {
+              "q": "'여행 갈 준비 됐니?'라고 물을 때 쓰는 표현은?",
+              "options": [
+                "Are you ready for the trip?",
+                "What time is it now?",
+                "Where is the park?"
+              ],
+              "answer": 0,
+              "hint": "준비된(ready), 여행(trip)을 찾아보세요!",
+              "explain": "'Are you ready for ~?'는 파티, 게임, 여행 등 어디서나 써요."
+            },
+            {
+              "q": "여행지에서 '같이 사진 찍자!'라고 말할 때는?",
+              "options": [
+                "Let's take a picture together!",
+                "I am a little tired.",
+                "It is three dollars."
+              ],
+              "answer": 0,
+              "hint": "사진을 찍다는 'take a picture'예요.",
+              "explain": "여행에서 가족과 추억 남길 때 꼭 써보세요!"
+            },
+            {
+              "q": "[3일 전 복습] '내가 제일 좋아하는 과목은 미술이야'는?",
+              "options": [
+                "My favorite subject is art.",
+                "It is your turn now.",
+                "Can you help me?"
+              ],
+              "answer": 0,
+              "hint": "수요일(Day 3)에 배운 학교 표현이에요.",
+              "explain": "3일 전 표현까지 완벽하게 기억했네요!"
+            }
+          ],
+          "mission": "여행 가방에 꼭 챙기고 싶은 물건 2가지를 'I packed ~'로 말해보기!",
+          "daonTopic": "꿈꾸는 가족 여행과 가방 싸기",
+          "review": [
+            "[3일 전 복습] My favorite subject is art.",
+            "[어제 복습] Let's play a board game!"
+          ]
+        },
+        {
+          "day": 7,
+          "date": "2026-12-20",
+          "weekday": "일",
+          "topic": "새 경험 이야기하기 & 2주차 총복습",
+          "goal": "새로운 경험을 했을 때 느낌을 말하고 2주차 배운 표현을 정리해요.",
+          "phrases": [
+            {
+              "text": "It was my first time!",
+              "read": "잇 워즈 마이 퍼스트 타임!",
+              "ko": "이번이 처음이었어!",
+              "example": "처음 먹어본 음식이나 처음 가본 곳을 이야기할 때"
+            },
+            {
+              "text": "I want to try it again.",
+              "read": "아이 원트 투 트라이 잇 어게인.",
+              "ko": "다시 한 번 해보고 싶어.",
+              "example": "재미있었던 경험을 또 하고 싶을 때 말해요."
+            },
+            {
+              "text": "Thank you for a great week!",
+              "read": "땡큐 포 어 그레잇 위크!",
+              "ko": "멋진 한 주 고마워!",
+              "example": "일주일 공부를 마친 나 자신과 가족에게 인사해요."
+            }
+          ],
+          "dialogue": [
+            {
+              "who": "다온",
+              "text": "How was the board game yesterday?",
+              "ko": "어제 보드게임 어땠어?"
+            },
+            {
+              "who": "나윤",
+              "text": "It was my first time, and I feel very happy!",
+              "ko": "이번이 처음이었는데 정말 행복했어!"
+            },
+            {
+              "who": "다온",
+              "text": "Good job! Do you want to play again?",
+              "ko": "잘했어! 또 해보고 싶어?"
+            },
+            {
+              "who": "나윤",
+              "text": "Yes! I want to try it again. Thank you for a great week!",
+              "ko": "응! 다시 해보고 싶어. 멋진 한 주 고마워!"
+            }
+          ],
+          "roleplay": "한 주 동안 있었던 재미있는 첫 경험을 다온이에게 자랑하기",
+          "quiz": [
+            {
+              "q": "새로운 걸 해보고 '이번이 처음이었어!'라고 말할 때는?",
+              "options": [
+                "It was my first time!",
+                "I am a little tired.",
+                "How is the weather?"
+              ],
+              "answer": 0,
+              "hint": "첫 번째(first) 시간(time)이라는 표현이에요.",
+              "explain": "'It was my first time!'으로 설레는 첫 경험을 이야기해 보세요."
+            },
+            {
+              "q": "'다시 한 번 해보고 싶어'를 영어로 말하면?",
+              "options": [
+                "I want to try it again.",
+                "I don't like it.",
+                "It is your turn."
+              ],
+              "answer": 0,
+              "hint": "시도하다(try), 다시(again)가 들어가요!",
+              "explain": "'I want to ~'는 내가 하고 싶은 일을 말할 때 정말 유용해요."
+            },
+            {
+              "q": "[7일 총복습] '우리 가족은 세 명이에요'와 '이제 네 차례야'가 바르게 짝지어진 것은?",
+              "options": [
+                "There are three people in my family. / It is your turn now.",
+                "This is my mom. / Good morning!",
+                "Are you ready? / I feel tired."
+              ],
+              "answer": 0,
+              "hint": "이번 주 Day 1과 Day 5 표현을 확인해 보세요!",
+              "explain": "2주차 7일 학습도 끝까지 완주한 나윤이, 정말 멋져요!"
+            }
+          ],
+          "mission": "이번 주에 새로 배운 표현들로 다온이에게 2주차 완주 소감 말해보기!",
+          "daonTopic": "2주차 완주 축하 & 새로운 도전 이야기",
+          "review": [
+            "[7일 총복습] There are three people in my family. / I feel very happy today! / My favorite subject is art. / Yes, I love it! / It is your turn now. / Let's take a picture together!"
+          ]
+        }
+      ]
+    },
+    "changhwa_yeoeun": {
+      "learnerId": "changhwa_yeoeun",
+      "name": "창화·여은",
+      "language": "ja",
+      "level": "여행 기초 일본어 (2주차)",
+      "days": [
+        {
+          "day": 1,
+          "date": "2026-12-14",
+          "weekday": "월",
+          "topic": "공항 입국 수속과 수하물 찾기",
+          "goal": "일본 공항에 도착해 입국 목적을 말하고 짐 찾는 곳을 물어볼 수 있어요.",
+          "phrases": [
+            {
+              "text": "観光で来ました",
+              "hiragana": "かんこうで きました",
+              "read": "칸코데 키마시타",
+              "ko": "관광하러 왔습니다",
+              "example": "입국 심사대에서 방문 목적을 물을 때 짧고 정확하게 답해요."
+            },
+            {
+              "text": "四泊五日です",
+              "hiragana": "よんはく いつかです",
+              "read": "욘하쿠 이츠카데스",
+              "ko": "4박 5일입니다 (3박4일: 산파쿠 욧카)",
+              "example": "체류 기간을 물어볼 때 바로 대답할 수 있어요."
+            },
+            {
+              "text": "荷物を受け取る場所はどこですか",
+              "hiragana": "にもつを うけとる ばしょは どこですか",
+              "read": "니모츠오 우케토루 바쇼와 도코데스카",
+              "ko": "짐 찾는 곳은 어디인가요?",
+              "example": "지난주 배운 '~와 도코데스카'를 응용한 실전 표현이에요!"
+            }
+          ],
+          "dialogue": [
+            {
+              "who": "심사관",
+              "text": "目的は何ですか。",
+              "read": "모쿠테키와 난데스카.",
+              "ko": "방문 목적이 무엇인가요?"
+            },
+            {
+              "who": "창화·여은",
+              "text": "家族旅行、観光で来ました。",
+              "read": "카조쿠료코, 칸코데 키마시타.",
+              "ko": "가족 여행, 관광하러 왔습니다."
+            },
+            {
+              "who": "심사관",
+              "text": "何日間ですか。",
+              "read": "난니치칸데스카.",
+              "ko": "며칠 동안 계시나요?"
+            },
+            {
+              "who": "창화·여은",
+              "text": "四泊五日です。ありがとうございます。",
+              "read": "욘하쿠 이츠카데스. 아리가토고자이마스.",
+              "ko": "4박 5일입니다. 감사합니다."
+            }
+          ],
+          "roleplay": "후쿠오카·간사이 공항 입국 심사대에서 세 식구 입국 수속하기",
+          "quiz": [
+            {
+              "q": "공항 입국 심사에서 '관광하러 왔습니다'라고 답할 때는?",
+              "options": [
+                "観光で来ました (칸코데 키마시타)",
+                "三人です (산닌데스)",
+                "お会計お願いします"
+              ],
+              "answer": 0,
+              "hint": "관광은 観光(칸코)예요.",
+              "explain": "가족 여행일 땐 '家族旅行です(카조쿠료코데스)'를 덧붙여도 좋아요."
+            },
+            {
+              "q": "'4박 5일입니다'를 일본어로 말하면?",
+              "options": [
+                "四泊五日です (욘하쿠 이츠카데스)",
+                "一泊二日です",
+                "五分です"
+              ],
+              "answer": 0,
+              "hint": "4박은 よんはく(욘하쿠), 5일은 いつか(이츠카)예요!",
+              "explain": "여행 일정에 딱 맞는 '四泊五日です'를 입에 붙여두세요."
+            },
+            {
+              "q": "[지난주 복습] 관광지에서 '사진 좀 찍어주시겠어요?'는?",
+              "options": [
+                "写真を撮っていただけますか",
+                "袋をください",
+                "ゆっくり話してください"
+              ],
+              "answer": 0,
+              "hint": "지난주 일요일(Day 7)에 배운 표현이에요!",
+              "explain": "지난주 핵심 표현까지 깔끔하게 기억하셨네요!"
+            }
+          ],
+          "mission": "다온이가 공항 입국 심사관이 되어 묻는 질문에 가족 여행 목적과 일정을 답해보기!",
+          "daonTopic": "일본 공항 입국 심사와 수하물 찾기",
+          "review": [
+            "[지난주 복습] すみません / ありがとうございます / 写真を撮っていただけますか"
+          ]
+        },
+        {
+          "day": 2,
+          "date": "2026-12-15",
+          "weekday": "화",
+          "topic": "호텔 체크인과 조식·와이파이 확인",
+          "goal": "호텔 프런트에서 예약을 확인하고 조식 시간과 와이파이를 물어볼 수 있어요.",
+          "phrases": [
+            {
+              "text": "チェックインをお願いします",
+              "hiragana": "ちぇっくいんを おねがいします",
+              "read": "체크인오 오네가이시마스",
+              "ko": "체크인 부탁합니다",
+              "example": "프런트에 여권을 건네며 말해요."
+            },
+            {
+              "text": "予約した〇〇です",
+              "hiragana": "よやくした 〇〇です",
+              "read": "요야쿠시타 ○○데스",
+              "ko": "예약한 ○○(이름)입니다",
+              "example": "예약자 이름을 말할 때 써요."
+            },
+            {
+              "text": "朝食は何時からですか",
+              "hiragana": "ちょうしょくは なんじからですか",
+              "read": "초쇼쿠와 난지카라데스카",
+              "ko": "조식은 몇 시부터인가요?",
+              "example": "아침 식사 시간이나 체크아웃 시간 확인에 응용해요."
+            }
+          ],
+          "dialogue": [
+            {
+              "who": "창화·여은",
+              "text": "すみません、チェックインをお願いします。",
+              "read": "스미마센, 체크인오 오네가이시마스.",
+              "ko": "실례지만 체크인 부탁합니다."
+            },
+            {
+              "who": "프런트",
+              "text": "お名前を教えてください。",
+              "read": "오나마에오 오시에테 쿠다사이.",
+              "ko": "성함을 알려주세요."
+            },
+            {
+              "who": "창화·여은",
+              "text": "予約したキムです。朝食は何時からですか。",
+              "read": "요야쿠시타 키무데스. 초쇼쿠와 난지카라데스카.",
+              "ko": "예약한 김입니다. 조식은 몇 시부터인가요?"
+            },
+            {
+              "who": "프런트",
+              "text": "朝七時からです。",
+              "read": "아사 시치지카라데스.",
+              "ko": "아침 7시부터입니다."
+            }
+          ],
+          "roleplay": "호텔 프런트에서 체크인하고 조식 시간·와이파이 안내받기",
+          "quiz": [
+            {
+              "q": "호텔 프런트에서 '체크인 부탁합니다'는?",
+              "options": [
+                "チェックインをお願いします",
+                "お会計お願いします",
+                "これをください"
+              ],
+              "answer": 0,
+              "hint": "체크인 뒤에 '~부탁합니다(お願いします)'를 붙이면 돼요.",
+              "explain": "체크아웃 할 땐 'チェックアウトをお願いします'로 바꾸면 끝!"
+            },
+            {
+              "q": "'조식은 몇 시부터인가요?'를 일본어로 물으면?",
+              "options": [
+                "朝食は何時からですか",
+                "トイレはどこですか",
+                "これはいくらですか"
+              ],
+              "answer": 0,
+              "hint": "조식은 朝食(초쇼쿠), 몇 시부터는 何時から(난지카라)예요.",
+              "explain": "와이파이 비밀번호는 'Wi-Fiのパスワードはどれですか'로 물어볼 수 있어요."
+            },
+            {
+              "q": "[어제 복습] 공항에서 '관광하러 왔습니다'는?",
+              "options": [
+                "観光で来ました",
+                "大丈夫です",
+                "三人です"
+              ],
+              "answer": 0,
+              "hint": "어제 배운 입국 심사 표현이에요.",
+              "explain": "어제 표현도 정확히 기억하고 계시네요!"
+            }
+          ],
+          "mission": "호텔 프런트 직원 다온이에게 체크인하고 조식 시간 물어보기!",
+          "daonTopic": "호텔 체크인과 숙소 안내 확인하기",
+          "review": [
+            "[어제 복습] 観光で来ました / 四泊五日です"
+          ]
+        },
+        {
+          "day": 3,
+          "date": "2026-12-16",
+          "weekday": "수",
+          "topic": "전철·버스 등 대중교통 이용하기",
+          "goal": "역에서 목적지까지 가는 노선과 환승 여부를 물어볼 수 있어요.",
+          "phrases": [
+            {
+              "text": "この電車は〇〇に行きますか",
+              "hiragana": "この でんしゃは 〇〇に いきますか",
+              "read": "코노 덴샤와 ○○니 이키마스카",
+              "ko": "이 전철은 ○○에 가나요?",
+              "example": "플랫폼에서 전철 방향이 헷갈릴 때 역무원이나 승객에게 확인해요."
+            },
+            {
+              "text": "乗り換えは必要ですか",
+              "hiragana": "のりかえは ひつようですか",
+              "read": "노리카에와 히츠요데스카",
+              "ko": "환승이 필요한가요?",
+              "example": "한 번에 가는지, 갈아타야 하는지 물을 때 써요."
+            },
+            {
+              "text": "次の駅で降ります",
+              "hiragana": "つぎの えきで おります",
+              "read": "츠기노 에키데 오리마스",
+              "ko": "다음 역에서 내립니다",
+              "example": "사람이 많은 전철에서 내릴 준비를 하며 말해요."
+            }
+          ],
+          "dialogue": [
+            {
+              "who": "창화·여은",
+              "text": "すみません、この電車は博多に行きますか。",
+              "read": "스미마센, 코노 덴샤와 하카타니 이키마스카.",
+              "ko": "실례지만 이 전철은 하카타에 가나요?"
+            },
+            {
+              "who": "역무원",
+              "text": "はい、行きますよ。",
+              "read": "하이, 이키마스요.",
+              "ko": "네, 갑니다."
+            },
+            {
+              "who": "창화·여은",
+              "text": "乗り換えは必要ですか。",
+              "read": "노리카에와 히츠요데스카.",
+              "ko": "환승이 필요한가요?"
+            },
+            {
+              "who": "역무원",
+              "text": "いいえ、このまままっすぐです。",
+              "read": "이이에, 코노 마마 맛스구데스.",
+              "ko": "아니요, 이대로 쭉 가시면 됩니다."
+            }
+          ],
+          "roleplay": "지하철 승강장에서 목적지 방향과 환승 여부 확인하기",
+          "quiz": [
+            {
+              "q": "전철을 타기 전 '이 전철은 난바에 가나요?'라고 확인하려면?",
+              "options": [
+                "この電車は難波に行きますか",
+                "難波はいくらですか",
+                "難波をください"
+              ],
+              "answer": 0,
+              "hint": "전철은 電車(덴샤), 가다는 行きます(이키마스)예요.",
+              "explain": "방향이 헷갈릴 땐 이 문장 하나로 실수를 막을 수 있어요!"
+            },
+            {
+              "q": "'환승이 필요한가요?'를 일본어로 말하면?",
+              "options": [
+                "乗り換えは必要ですか",
+                "大丈夫ですか",
+                "お水をお願いします"
+              ],
+              "answer": 0,
+              "hint": "갈아타기(환승)는 乗り換え(노리카에)예요.",
+              "explain": "대답으로 'いいえ(아니요)'가 나오면 그대로 타고 가면 돼요."
+            },
+            {
+              "q": "[어제 복습] '체크인 부탁합니다'는?",
+              "options": [
+                "チェックインをお願いします",
+                "ゆっくり話してください",
+                "袋をください"
+              ],
+              "answer": 0,
+              "hint": "어제 호텔 프런트에서 배운 첫 표현이에요.",
+              "explain": "어제 배운 체크인 표현도 잘 기억하고 계시네요!"
+            }
+          ],
+          "mission": "가려는 역 이름(하카타/난바/우메다)을 넣어 전철 방향 물어보기 연습!",
+          "daonTopic": "전철역에서 방향과 환승 확인하기",
+          "review": [
+            "[어제 복습] チェックインをお願いします"
+          ]
+        },
+        {
+          "day": 4,
+          "date": "2026-12-17",
+          "weekday": "목",
+          "topic": "카페에서 음료와 디저트 주문하기",
+          "goal": "일본 카페에서 아이스/핫, 매장/포장 여부를 자연스럽게 말할 수 있어요.",
+          "phrases": [
+            {
+              "text": "アイスコーヒーを一つお願いします",
+              "hiragana": "あいすこーひーを ひとつ おねがいします",
+              "read": "아이스코히오 히토츠 오네가이시마스",
+              "ko": "아이스 커피 한 잔 부탁합니다",
+              "example": "따뜻한 건 'ホット(핫토)', 차가운 건 'アイス(아이스)'!"
+            },
+            {
+              "text": "ここで飲みます",
+              "hiragana": "ここで のみます",
+              "read": "코코데 노미마스",
+              "ko": "여기서 마실게요 (매장 이용)",
+              "example": "소비세율이 달라 점원이 꼭 물어보는 질문에 대답할 때"
+            },
+            {
+              "text": "持ち帰りでお願いします",
+              "hiragana": "もちかえりで おねがいします",
+              "read": "모치카에리데 오네가이시마스",
+              "ko": "포장(테이크아웃)으로 부탁합니다",
+              "example": "나가면서 마시거나 간식을 포장할 때 써요."
+            }
+          ],
+          "dialogue": [
+            {
+              "who": "점원",
+              "text": "ご注文はお決まりですか。",
+              "read": "고추몬와 오키마리데스카.",
+              "ko": "주문하시겠어요?"
+            },
+            {
+              "who": "창화·여은",
+              "text": "アイスコーヒーを二つと、オレンジジュースを一つください。",
+              "read": "아이스코히오 후타츠토, 오렌지주스오 히토츠 쿠다사이.",
+              "ko": "아이스 커피 두 잔과 오렌지 주스 한 잔 주세요."
+            },
+            {
+              "who": "점원",
+              "text": "こちらでお召し上がりですか。",
+              "read": "코치라데 오메시아가리데스카.",
+              "ko": "매장에서 드시고 가시나요?"
+            },
+            {
+              "who": "창화·여은",
+              "text": "はい、ここで飲みます。カードは使えますか。",
+              "read": "하이, 코코데 노미마스. 카도와 츠카에마스카.",
+              "ko": "네, 여기서 마실게요. 카드 쓸 수 있나요?"
+            }
+          ],
+          "roleplay": "세 식구가 일본 카페에서 어른 커피 2잔 + 나윤이 주스 1잔 주문하기",
+          "quiz": [
+            {
+              "q": "카페에서 점원이 매장인지 포장인지 물을 때 '여기서 마실게요'는?",
+              "options": [
+                "ここで飲みます",
+                "持ち帰りでお願いします",
+                "お会計お願いします"
+              ],
+              "answer": 0,
+              "hint": "여기는 ここ(코코), 마시다는 飲みます(노미마스)예요.",
+              "explain": "식사류일 땐 'ここで食べます(여기서 먹을게요)'라고 하면 돼요."
+            },
+            {
+              "q": "반대로 '포장(테이크아웃)으로 부탁합니다'는?",
+              "options": [
+                "持ち帰りでお願いします",
+                "ここで飲みます",
+                "三人です"
+              ],
+              "answer": 0,
+              "hint": "들고 돌아가다는 持ち帰り(모치카에리)예요.",
+              "explain": "'テイクアウトで(테이크아웃으로)'라고 해도 잘 통합니다!"
+            },
+            {
+              "q": "[3일 전 복습] 공항에서 체류 기간 '4박 5일입니다'는?",
+              "options": [
+                "四泊五日です",
+                "三人です",
+                "五分です"
+              ],
+              "answer": 0,
+              "hint": "월요일(Day 1)에 배운 일정 표현이에요.",
+              "explain": "3일 전 표현까지 완벽히 기억하셨네요!"
+            }
+          ],
+          "mission": "가족 3명의 음료 주문을 일본어로 한 번에 말하고 매장/포장까지 답해보기!",
+          "daonTopic": "일본 감성 카페에서 가족 음료 주문하기",
+          "review": [
+            "[3일 전 복습] 観光で来ました / 四泊五日です",
+            "[어제 복습] この電車は〇〇に行きますか"
+          ]
+        },
+        {
+          "day": 5,
+          "date": "2026-12-18",
+          "weekday": "금",
+          "topic": "온천과 료칸·숙박 시설 이용하기",
+          "goal": "온천이나 대욕장 이용 시간, 타월 위치, 체크아웃 연장 등을 물어볼 수 있어요.",
+          "phrases": [
+            {
+              "text": "温泉は何時までですか",
+              "hiragana": "おんせんは なんじまでですか",
+              "read": "온센와 난지마데데스카",
+              "ko": "온천은 몇 시까지인가요?",
+              "example": "저녁 늦게나 아침 일찍 온천에 갈 때 운영 시간을 확인해요."
+            },
+            {
+              "text": "タオルは部屋にありますか",
+              "hiragana": "たおるは へやに ありますか",
+              "read": "타오루와 헤야니 아리마스카",
+              "ko": "수건은 방에 있나요?",
+              "example": "온천 갈 때 수건을 방에서 가져가야 하는지, 욕장에 있는지 물을 때"
+            },
+            {
+              "text": "荷物を預かっていただけますか",
+              "hiragana": "にもつを あずかって いただけますか",
+              "read": "니모츠오 아즈캇테 이타다케마스카",
+              "ko": "짐을 좀 맡겨둘 수 있을까요?",
+              "example": "체크인 전이나 체크아웃 후 가볍게 구경할 때 필수!"
+            }
+          ],
+          "dialogue": [
+            {
+              "who": "창화·여은",
+              "text": "すみません、温泉は何時までですか。",
+              "read": "스미마센, 온센와 난지마데데스카.",
+              "ko": "실례지만 온천은 몇 시까지인가요?"
+            },
+            {
+              "who": "직원",
+              "text": "夜は十二時までです。",
+              "read": "요루와 주니지마데데스.",
+              "ko": "밤 12시까지입니다."
+            },
+            {
+              "who": "창화·여은",
+              "text": "タオルは部屋にありますか。",
+              "read": "타오루와 헤야니 아리마스카.",
+              "ko": "수건은 방에 있나요?"
+            },
+            {
+              "who": "직원",
+              "text": "はい、お部屋のタオルをお持ちください。",
+              "read": "하이, 오헤야노 타오루오 오모치쿠다사이.",
+              "ko": "네, 객실 수건을 가져가시면 됩니다."
+            }
+          ],
+          "roleplay": "온천 호텔·료칸에서 이용 시간과 짐 보관 문의하기",
+          "quiz": [
+            {
+              "q": "'온천은 몇 시까지인가요?'를 일본어로 물으면?",
+              "options": [
+                "温泉は何時までですか",
+                "朝食は何時からですか",
+                "トイレはどこですか"
+              ],
+              "answer": 0,
+              "hint": "몇 시부터는 何時から, 몇 시까지는 何時まで예요!",
+              "explain": "'~は何時までですか'로 식당이나 매장 마감 시간도 물어볼 수 있어요."
+            },
+            {
+              "q": "체크아웃 후 호텔에 '짐을 좀 맡겨둘 수 있을까요?'는?",
+              "options": [
+                "荷物を預かっていただけますか",
+                "チェックインをお願いします",
+                "袋をください"
+              ],
+              "answer": 0,
+              "hint": "짐은 荷物(니모츠), 맡기다는 預かる(아즈카루)예요.",
+              "explain": "여행 마지막 날 편하게 다니려면 꼭 필요한 표현입니다!"
+            },
+            {
+              "q": "[어제 복습] 카페에서 '포장으로 부탁합니다'는?",
+              "options": [
+                "持ち帰りでお願いします",
+                "ここで飲みます",
+                "お会計お願いします"
+              ],
+              "answer": 0,
+              "hint": "어제 카페 표현을 떠올려 보세요!",
+              "explain": "어제 배운 표현도 잊지 않으셨군요!"
+            }
+          ],
+          "mission": "체크아웃 후 호텔에 캐리어를 맡기고 온천이나 주변 시간 물어보는 연습!",
+          "daonTopic": "온천 숙소 이용과 짐 보관 부탁하기",
+          "review": [
+            "[어제 복습] ここで飲みます / 持ち帰りでお願いします"
+          ]
+        },
+        {
+          "day": 6,
+          "date": "2026-12-19",
+          "weekday": "토",
+          "topic": "몸이 아프거나 도움이 필요할 때",
+          "goal": "여행 중 약국을 찾거나 아이·어른 컨디션이 안 좋을 때 도움을 요청할 수 있어요.",
+          "phrases": [
+            {
+              "text": "薬局はどこですか",
+              "hiragana": "やっきょくは どこですか",
+              "read": "약쿄쿠와 도코데스카",
+              "ko": "약국은 어디인가요?",
+              "example": "갑자기 감기약이나 소화제, 반창고가 필요할 때"
+            },
+            {
+              "text": "子供用の薬はありますか",
+              "hiragana": "こどもようの くすりは ありますか",
+              "read": "코도모요노 쿠스리와 아리마스카",
+              "ko": "어린이용 약이 있나요?",
+              "example": "나윤이처럼 아이를 동반한 가족 여행에서 꼭 알아두면 든든해요."
+            },
+            {
+              "text": "ちょっと頭が痛いです",
+              "hiragana": "ちょっと あたまが いたいです",
+              "read": "춋토 아타마가 이타이데스",
+              "ko": "머리가 조금 아파요 (배: 오나카, 목: 노도)",
+              "example": "아픈 부위 + が痛いです(가 이타이데스)로 증상을 설명해요."
+            }
+          ],
+          "dialogue": [
+            {
+              "who": "창화·여은",
+              "text": "すみません、近くに薬局はありますか。",
+              "read": "스미마센, 치카쿠니 약쿄쿠와 아리마스카.",
+              "ko": "실례지만 근처에 약국이 있나요?"
+            },
+            {
+              "who": "행인",
+              "text": "あの角を右に曲がったところです。",
+              "read": "아노 카도오 미기니 마갓타 토코로데스.",
+              "ko": "저 모퉁이를 오른쪽으로 돌면 있어요."
+            },
+            {
+              "who": "창화·여은",
+              "text": "子供用の風邪薬はありますか。",
+              "read": "코도모요노 카제구스리와 아리마스카.",
+              "ko": "어린이용 감기약이 있나요?"
+            },
+            {
+              "who": "약사",
+              "text": "はい、こちらです。お大事に。",
+              "read": "하이, 코치라데스. 오다이지니.",
+              "ko": "네, 여기 있습니다. 몸조리 잘하세요."
+            }
+          ],
+          "roleplay": "드럭스토어·약국에서 증상을 말하고 어린이용 약 찾기",
+          "quiz": [
+            {
+              "q": "약국에서 '어린이용 약이 있나요?'라고 물어볼 때는?",
+              "options": [
+                "子供用の薬はありますか",
+                "これはいくらですか",
+                "メニューをください"
+              ],
+              "answer": 0,
+              "hint": "어린이용은 子供用(코도모요), 약은 薬(쿠스리)예요.",
+              "explain": "비상시 대비로 꼭 기억해 두면 마음 놓이는 표현이에요."
+            },
+            {
+              "q": "'머리가 조금 아파요'를 일본어로 말하면?",
+              "options": [
+                "ちょっと頭が痛いです",
+                "とてもおいしいです",
+                "大丈夫です"
+              ],
+              "answer": 0,
+              "hint": "머리는 頭(아타마), 아프다는 痛い(이타이)예요.",
+              "explain": "배가 아플 땐 'お腹が痛いです(오나카가 이타이데스)'로 바꾸면 됩니다."
+            },
+            {
+              "q": "[3일 전 복습] '이 전철은 하카타에 가나요?'는?",
+              "options": [
+                "この電車は博多に行きますか",
+                "駅はどこですか",
+                "温泉は何時までですか"
+              ],
+              "answer": 0,
+              "hint": "수요일(Day 3)에 배운 전철 표현이에요.",
+              "explain": "3일 전 교통 표현까지 잘 기억하고 계시네요!"
+            }
+          ],
+          "mission": "약국 직원 다온이에게 아이용 약이나 두통약을 일본어로 문의해보기!",
+          "daonTopic": "약국에서 증상 설명하고 약 구하기",
+          "review": [
+            "[3일 전 복습] この電車は〇〇に行きますか",
+            "[어제 복습] 荷物を預かっていただけますか"
+          ]
+        },
+        {
+          "day": 7,
+          "date": "2026-12-20",
+          "weekday": "일",
+          "topic": "감사·사과 표현과 2주차 여행 총복습",
+          "goal": "실수했을 때 정중히 사과하고 도움을 준 분께 감사 인사를 전하며 2주차를 총복습해요.",
+          "phrases": [
+            {
+              "text": "申し訳ありません",
+              "hiragana": "もうしわけ ありません",
+              "read": "모시와케 아리마센",
+              "ko": "대단히 죄송합니다 (깊은 사과)",
+              "example": "'스미마센'보다 더 정중하게 사과해야 할 때 써요."
+            },
+            {
+              "text": "とても助かりました",
+              "hiragana": "とても たすかりました",
+              "read": "토테모 타스카리마시타",
+              "ko": "정말 큰 도움이 되었습니다",
+              "example": "길을 알려주거나 짐을 들어준 분께 진심으로 고마움을 표현할 때"
+            },
+            {
+              "text": "また来ます！",
+              "hiragana": "また きます！",
+              "read": "마타 키마스!",
+              "ko": "또 올게요!",
+              "example": "친절한 식당이나 숙소를 떠나며 따뜻하게 인사할 때"
+            }
+          ],
+          "dialogue": [
+            {
+              "who": "창화·여은",
+              "text": "すみません、荷物を預かっていただけますか。",
+              "read": "스미마센, 니모츠오 아즈캇테 이타다케마스카.",
+              "ko": "실례지만 짐을 좀 맡길 수 있을까요?"
+            },
+            {
+              "who": "직원",
+              "text": "はい、どうぞ。何時までにお戻りですか。",
+              "read": "하이, 도조. 난지마데니 오모도리데스카.",
+              "ko": "네, 그러세요. 몇 시까지 돌아오시나요?"
+            },
+            {
+              "who": "창화·여은",
+              "text": "五時までです。とても助かりました！",
+              "read": "고지마데데스. 토테모 타스카리마시타!",
+              "ko": "5시까지입니다. 정말 큰 도움이 되었어요!"
+            },
+            {
+              "who": "창화·여은",
+              "text": "ありがとうございます。また来ます！",
+              "read": "아리가토고자이마스. 마타 키마스!",
+              "ko": "감사합니다. 또 올게요!"
+            }
+          ],
+          "roleplay": "친절했던 숙소·식당 직원에게 감사 인사를 전하며 여행 마무리하기",
+          "quiz": [
+            {
+              "q": "누군가 큰 도움을 주었을 때 '정말 큰 도움이 되었어요'는?",
+              "options": [
+                "とても助かりました",
+                "ちょっと頭が痛いです",
+                "乗り換えは必要ですか"
+              ],
+              "answer": 0,
+              "hint": "도움이 되다는 助かる(타스카루)예요.",
+              "explain": "감사합니다(ありがとうございます)와 함께 말하면 상대가 무척 기뻐해요."
+            },
+            {
+              "q": "마음에 든 가게를 나서며 '또 올게요!'라고 인사할 때는?",
+              "options": [
+                "また来ます！",
+                "すみません",
+                "持ち帰りで"
+              ],
+              "answer": 0,
+              "hint": "또(また) 오겠다(来ます)는 뜻이에요.",
+              "explain": "여행의 여운을 기분 좋게 남기는 따뜻한 인사말이에요."
+            },
+            {
+              "q": "[7일 총복습] '체크인 부탁합니다'와 '이 전철은 ○○에 가나요?' 조합은?",
+              "options": [
+                "チェックインをお願いします / この電車は〇〇に行きますか",
+                "温泉は何時までですか / 袋をください",
+                "薬局はどこですか / ここで飲みます"
+              ],
+              "answer": 0,
+              "hint": "이번 주 Day 2와 Day 3 표현을 확인해 보세요!",
+              "explain": "2주차 여행 일본어도 완벽하게 완주하셨습니다!"
+            }
+          ],
+          "mission": "2주차에 배운 공항·호텔·전철·카페·약국 표현으로 다온이와 자유 여행 대화해보기!",
+          "daonTopic": "2주차 여행 일본어 총정리와 마무리 인사",
+          "review": [
+            "[7일 총복습] 観光で来ました / チェックインをお願いします / この電車は〇〇に行きますか / ここで飲みます / 温泉は何時までですか / 薬局はどこですか"
+          ]
+        }
+      ]
+    }
+  }
+}

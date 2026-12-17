@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리 가족 매일 외국어 학습지 (나윤 · 창화 · 여은)</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-learner="nayun">
+  <main class="page">
+    <header class="topbar">
+      <div class="title-wrap">
+        <h1>📖 우리 가족 외국어 학습지</h1>
+        <p id="todayInfo">매일 5~10분 즐겁게 배우는 영어 · 일본어</p>
+      </div>
+      <div class="top-actions">
+        <select id="voiceSelect" aria-label="발음 목소리 선택" style="max-width:200px;"></select>
+        <button id="speedBtn" type="button">🐢 속도: 보통 (1.0x)</button>
+        <button id="printBtn" type="button">🖨️ 인쇄</button>
+      </div>
+    </header>
+
+    <section class="learner-bar">
+      <div class="learner-tabs">
+        <button id="learnerNayunBtn" type="button" class="learner-btn active">👧 나윤 (기초 영어)</button>
+        <button id="learnerChanghwaBtn" type="button" class="learner-btn">🧳 창화 (여행 일본어)</button>
+        <button id="learnerYeoeunBtn" type="button" class="learner-btn">🌸 여은 (여행 일본어)</button>
+      </div>
+      <div class="week-controls">
+        <select id="weekSelect" aria-label="학습 주차 선택"></select>
+        <input id="jsonFileInput" type="file" accept=".json" style="display:none;" />
+        <button id="uploadJsonBtn" type="button">📥 주간 JSON 열기</button>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="day-nav">
+        <button id="prevDayBtn" type="button">◀ 이전</button>
+        <select id="daySelect" aria-label="학습 일차 선택"></select>
+        <button id="nextDayBtn" type="button">다음 ▶</button>
+        <button id="todayBtn" type="button">오늘로</button>
+      </div>
+      <button id="doneBtn" type="button" class="done-pill">⬜ 오늘 학습 완료 체크</button>
+    </section>
+
+    <div id="flowSteps" class="flow-steps"></div>
+    <div id="celebrationBanner" class="celebration-banner"></div>
+
+    <section class="lesson-header">
+      <div>
+        <span id="lessonBadge" class="lesson-badge">Day 1</span>
+        <h2 id="lessonTitle">오늘의 주제</h2>
+        <p id="lessonGoal" class="lesson-goal"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3 class="section-title">1. 오늘의 핵심 표현 3가지</h3>
+      <div id="phraseList" class="card-list"></div>
+    </section>
+
+    <section class="section">
+      <h3 class="section-title">2. 소리 내어 따라 말하기</h3>
+      <div class="practice-box">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <label for="practiceTargetSelect" style="font-size:13px; font-weight:700;">연습할 문장:</label>
+          <select id="practiceTargetSelect"></select>
+          <button id="micPracticeBtn" type="button">🎤 마이크로 말하기</button>
+        </div>
+        <div class="practice-controls">
+          <input id="practiceTextInput" type="text" placeholder="음성 인식이 안 될 땐 직접 입력해서 확인해 보세요" style="flex:1; min-width:210px;" />
+          <button id="practiceCheckBtn" type="button">확인하기</button>
+        </div>
+        <div id="practiceFeedback" class="practice-feedback"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span>3. 실생활 미니 대화 · 상황별 역할극</span>
+        <button id="playAllBtn" type="button">🔊 대화 전체 듣기</button>
+      </div>
+      <div id="dialogueBox" class="dialogue-box"></div>
+      <div id="roleplayBanner" class="roleplay-banner"></div>
+    </section>
+
+    <section class="section">
+      <h3 class="section-title">4. 3문항 미니 퀴즈</h3>
+      <div id="quizStack" class="quiz-stack"></div>
+    </section>
+
+    <section class="section">
+      <div class="review-box">
+        <strong style="font-size:14px; color:#92400e;">🔁 누적 복습 카드 (당일 · D-1 · D-3 · D-7 · 오답/어려운 표현)</strong>
+        <p style="margin:4px 0 0; font-size:12px; color:#78350f;">카드를 누르면 원어민 발음으로 바로 복습할 수 있어요.</p>
+        <div id="reviewTags" class="review-tags"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="mission-box">
+        <div class="planner-head">
+          <h3 style="margin:0;">5. 다온이와 실전 음성 회화</h3>
+          <span id="daonStatusBadge" class="planner-status">다온이 연결 준비 상태 (단독 실행)</span>
+        </div>
+        <div id="missionPrompt" class="mission-prompt"></div>
+        <div class="mission-actions">
+          <button id="openDaonBtn" type="button" class="daon-primary-btn">🎙️ 다온이와 영어 회화</button>
+          <button id="copyMissionBtn" type="button">📋 대화 미션 복사하기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="dashboard-box">
+        <div class="planner-head">
+          <strong style="font-size:15px; color:#4c1d95;">📊 우리 가족 학습 현황 & 기록</strong>
+          <button id="exportRecordsBtn" type="button" style="font-size:12px; padding:5px 10px;">📤 기록 JSON 내보내기</button>
+        </div>
+        <div id="familyBars" class="family-bars"></div>
+        <ul id="historyList" class="history-list"></ul>
+      </div>
+    </section>
+
+    <div id="toast" class="toast"></div>
+  </main>
+
+  <div id="daonModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h3 id="daonModalTitle" style="margin:0; font-size:18px;">다온이 회화 연습</h3>
+        <button id="closeDaonModalBtn" type="button">✕</button>
+      </div>
+      <p id="daonModalStatus" style="font-size:13px; color:#0f766e; font-weight:700; margin:10px 0;"></p>
+      <div id="daonOpeningLine" style="background:#f0fdfa; border:1px dashed #5eead4; padding:10px 12px; border-radius:12px; font-size:14px; font-weight:700;"></div>
+      <p style="font-size:13px; font-weight:800; margin:12px 0 4px;">다온이 대화 진행 규칙 (10가지)</p>
+      <ul id="daonRulesList" style="margin:0; padding-left:18px; font-size:12px; color:#374151;"></ul>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+        <button id="copyDaonPromptBtn" type="button" class="daon-primary-btn">📋 다온이 대화 프롬프트 복사</button>
+        <button id="markDaonDoneBtn" type="button">✅ 다온이 회화 완료 체크</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/weeks-bundle.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/daon-bridge.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
