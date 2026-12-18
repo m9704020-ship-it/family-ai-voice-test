@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GJ GAS Ping Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 650px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    button {
+      padding: 12px 20px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    pre {
+      padding: 16px;
+      background: #f2f2f2;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <h2>가족 성장 기록장 통신 시험</h2>
+  <p>시험용 GAS에 ping 요청을 보냅니다.</p>
+
+  <button id="pingButton">POST ping 보내기</button>
+  <button id="copyButton">결과 복사</button>
+
+  <pre id="result">아직 시험하지 않았습니다.</pre>
+
+  <script>
+    const GAS_URL =
+      "https://script.google.com/macros/s/AKfycbze4fKoS19XoU9nmVu-p3vu8q5EABqmNSRTmEaz3lJi-pMMbPQ-qXw6j065nJyT5WKM6g/exec";
+
+    const result = document.getElementById("result");
+
+    document.getElementById("pingButton").addEventListener("click", async () => {
+      const nonce = crypto.randomUUID();
+
+      result.textContent = "요청 중입니다...";
+
+      try {
+        const response = await fetch(GAS_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify({
+            action: "ping",
+            nonce: nonce
+          }),
+          redirect: "follow"
+        });
+
+        const responseText = await response.text();
+
+        let parsed = null;
+        let parseError = null;
+
+        try {
+          parsed = JSON.parse(responseText);
+        } catch (error) {
+          parseError = error.message;
+        }
+
+        const report = {
+          httpStatus: response.status,
+          httpOk: response.ok,
+          redirected: response.redirected,
+          finalUrl: response.url,
+          responseType: response.type,
+          responseContentType: response.headers.get("content-type"),
+          jsonParsed: parsed !== null,
+          nonceExpected: nonce,
+          nonceReceived: parsed ? parsed.nonce : null,
+          nonceMatched: parsed ? parsed.nonce === nonce : false,
+          responseBody: parsed || responseText,
+          parseError: parseError,
+          corsResult: "브라우저가 응답 본문을 읽을 수 있으면 CORS 통과"
+        };
+
+        result.textContent = JSON.stringify(report, null, 2);
+
+      } catch (error) {
+        result.textContent = JSON.stringify({
+          success: false,
+          errorName: error.name,
+          errorMessage: error.message,
+          corsResult: "응답을 읽지 못했습니다. CORS 또는 네트워크 오류 가능성"
+        }, null, 2);
+      }
+    });
+
+    document.getElementById("copyButton").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(result.textContent);
+      alert("시험 결과를 복사했습니다.");
+    });
+  </script>
+</body>
+</html>
